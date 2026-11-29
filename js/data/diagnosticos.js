@@ -4,6 +4,7 @@
 import { num, fmt, porKg, mlhPorMcgKgMin, mlhPorMcgMin, mlhPorUKgH } from '../patient.js';
 import { FLUXOS } from './fluxos.js';
 import { CONDUTAS_A } from './condutas-a.js';
+import { CONDUTAS_B } from './condutas-b.js';
 
 const FALTA = '<span class="falta">informe o peso</span>';
 
@@ -264,7 +265,7 @@ const LINK_CALC = { sri: 'calc-sri', sedacao: 'calc-bic', choque: 'calc-bic', hi
 EM_BREVE.forEach(d => { if (LINK_CALC[d.id]) d.calcLink = LINK_CALC[d.id]; });
 
 // Fluxogramas (Fase 3) completam os diagnósticos catalogados
-[...FLUXOS, ...CONDUTAS_A].forEach(f => {
+[...FLUXOS, ...CONDUTAS_A, ...CONDUTAS_B].forEach(f => {
   const d = EM_BREVE.find(x => x.id === f.id);
   if (d) { Object.assign(d, f); delete d.status; }
 });

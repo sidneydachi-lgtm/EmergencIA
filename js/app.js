@@ -95,7 +95,7 @@ function viewHome() {
     ${favs.length ? `<h2>★ Favoritos</h2><div class="lista">${favs.map(d => itemLista(d)).join('')}</div>` : ''}
     ${recs.length ? `<h2>Recentes</h2><div class="lista">${recs.map(d => itemLista(d)).join('')}</div>` : ''}
     <h2>Fluxogramas</h2>
-    <div class="grade">${DIAGNOSTICOS.filter(d => d.fluxo).map(d => `<a class="sis" href="#/d/${d.id}"><span class="sis-ic">🔀</span><span>${esc(d.siglas?.[0] && d.siglas[0].length <= 5 ? d.siglas[0] + ' · ' : '')}${esc(d.nome)}</span></a>`).join('')}</div>
+    <div class="grade">${DIAGNOSTICOS.filter(d => d.fluxo).map(d => `<a class="sis" href="#/d/${d.id}"><span class="sis-ic">🔀</span><span>${esc(d.siglas?.[0] && d.siglas[0].length <= 5 && !d.nome.startsWith(d.siglas[0]) ? d.siglas[0] + ' · ' : '')}${esc(d.nome)}</span></a>`).join('')}</div>
     <h2>Calculadoras</h2>
     <div class="grade calcs">${CALCS.map(c => `<a class="sis" href="#/c/${c.id}"><span class="sis-ic">🧮</span><span>${esc(c.nome.split(' (')[0])}</span></a>`).join('')}</div>
     <h2>Por sistema</h2>
@@ -103,7 +103,7 @@ function viewHome() {
       const n = DIAGNOSTICOS.filter(d => d.sistema === s.id).length;
       return `<a class="sis" href="#/s/${s.id}"><span class="sis-ic">${s.icone}</span><span>${esc(s.nome)}</span><span class="sis-n">${n}</span></a>`;
     }).join('')}</div>
-    <p class="rodape">${prontos} condutas completas · ${CALCS.length} calculadoras · ${DIAGNOSTICOS.length} diagnósticos catalogados · <a href="#/sobre">Sobre e avisos</a></p>`;
+    <p class="rodape">${prontos} condutas · ${DIAGNOSTICOS.filter(d => d.fluxo).length} fluxogramas · ${CALCS.length} calculadoras · <a href="#/sobre">Sobre e avisos</a></p>`;
 }
 
 function cardPaciente() {
