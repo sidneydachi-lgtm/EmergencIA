@@ -97,7 +97,7 @@ function viewHome() {
     <h2>Fluxogramas</h2>
     <div class="grade">${DIAGNOSTICOS.filter(d => d.fluxo).map(d => `<a class="sis" href="#/d/${d.id}"><span class="sis-ic">🔀</span><span>${esc(d.siglas?.[0] && d.siglas[0].length <= 5 && !d.nome.startsWith(d.siglas[0]) ? d.siglas[0] + ' · ' : '')}${esc(d.nome)}</span></a>`).join('')}</div>
     <h2>Calculadoras</h2>
-    <div class="grade calcs">${CALCS.map(c => `<a class="sis" href="#/c/${c.id}"><span class="sis-ic">🧮</span><span>${esc(c.nome.split(' (')[0])}</span></a>`).join('')}
+    <div class="grade calcs">${CALCS.map(c => `<a class="sis" href="#/c/${c.id}"><span class="sis-ic">${c.id === 'calc-ped' ? '🧒' : '🧮'}</span><span>${esc(c.nome.split(' (')[0].split(':')[0])}</span></a>`).join('')}
       <a class="sis" href="#/scores"><span class="sis-ic">📊</span><span>Scores clínicos</span><span class="sis-n">${SCORES.length}</span></a></div>
     <h2>Por sistema</h2>
     <div class="grade">${SISTEMAS.map(s => {

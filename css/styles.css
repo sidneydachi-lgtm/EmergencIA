@@ -263,3 +263,14 @@ summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--txt2)
 .sc-num input { width: 110px; padding: 8px; border-radius: 8px; border: 1px solid var(--linha); background: var(--bg); text-align: center; }
 .sc-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
 .sc-links .chip-sel { font-size: 13px; }
+
+/* Pediatria */
+.ped-ficha .calc-campos { align-items: end; }
+.ped-ficha .seg { margin-top: 3px; }
+.pd-est { font-size: 14px; color: var(--txt2); padding-bottom: 8px; }
+.pd-est b { color: var(--calc); }
+.pd-peso { margin: 10px 0 4px; padding: 10px 12px; border-radius: var(--raio); background: color-mix(in srgb, var(--acento) 14%, var(--bg2)); border: 1px solid var(--acento2); font-size: 14px; }
+.sec-ped { margin-top: 10px; padding: 0; }
+.sec-ped > summary { padding: 12px 14px; font-size: 15px; color: var(--txt); }
+.sec-ped > div { padding: 0 14px 10px; }
+.sec-ped .der small { font-weight: 400; }

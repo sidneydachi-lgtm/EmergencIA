@@ -37,6 +37,11 @@ App pessoal de apoio ao plantão de emergência: condutas, prescrições com dos
 - 19 scores: HEART, Wells TEP, PERC, Wells TVP, CHA₂DS₂-VA, HAS-BLED, NIHSS, qSOFA, NEWS2, Glasgow-Blatchford, BISAP, MASCC, CURB-65, Alvarado, ABCD², Child-Pugh, MELD-Na, CIWA-Ar, regra canadense de TC no TCE
 - Atalhos nas condutas relacionadas e na busca
 
+## Pediatria
+- Ficha pediátrica própria (idade em meses/anos, peso real ou estimado pela APLS)
+- Sinais vitais de referência, volumes, Holliday-Segar, via aérea (TOT, lâmina, máscara laríngea)
+- PCR/arritmias (PALS), SRI, convulsão/estado de mal, anafilaxia, asma/crupe/bronquiolite, analgesia e antitérmicos (gotas pelas apresentações usuais), antibióticos comuns, planos A/B/C do Ministério da Saúde, CAD pediátrica
+
 ## Estrutura
 - `js/data/diagnosticos.js` — conteúdo clínico (cada dose com fonte)
 - `js/search.js` — busca
