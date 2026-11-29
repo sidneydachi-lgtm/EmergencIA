@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EmergêncIA</title>
+  <meta name="description" content="Condutas, prescrições e calculadoras para o plantão de emergência.">
+  <meta name="theme-color" content="#0f1720">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EmergêncIA">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>window.APP_VERSION = '0.1.0';</script>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-l">
+      <button id="logo" class="logo" aria-label="Início">Emergênc<span>IA</span></button>
+      <button id="pac-pill" class="pac-pill vazio">Paciente: informar dados</button>
+    </div>
+    <div class="busca">
+      <input id="q" type="search" placeholder="Diagnóstico ou sigla (CAD, EAP…)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button id="q-limpar" class="q-limpar" hidden aria-label="Limpar busca">×</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
