@@ -1,9 +1,9 @@
 // EmergêncIA — service worker (offline)
-const VERSAO = 'emergencia-v0.3.0';
+const VERSAO = 'emergencia-v0.4.0';
 const ARQUIVOS = [
   './', './index.html', './css/styles.css', './manifest.webmanifest',
   './js/app.js', './js/search.js', './js/patient.js',
-  './js/data/diagnosticos.js', './js/data/sistemas.js', './js/data/fluxos.js', './js/fluxo.js',
+  './js/data/diagnosticos.js', './js/data/sistemas.js', './js/data/fluxos.js', './js/fluxo.js', './js/data/helpers.js', './js/data/condutas-a.js',
   './js/calcs/index.js', './js/calcs/ui.js', './js/calcs/bic.js', './js/calcs/sri.js', './js/calcs/potassio.js', './js/calcs/sodio.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
 ];

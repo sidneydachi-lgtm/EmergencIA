@@ -44,7 +44,7 @@ function itemLista(d, extra = '') {
     <span class="item-nome">${esc(d.nome)}${extra}</span>
     <span class="item-meta">${(d.siglas || []).slice(0, 4).map(s => `<span class="sigla">${esc(s)}</span>`).join('')}
     ${isCalc ? '<span class="tag-calc">calculadora</span>' : ''}${d.fluxo ? '<span class="tag-fluxo">fluxograma</span>' : ''}
-    ${breve ? (d.calc ? '<span class="tag-calc">calculadora pronta</span>' : '<span class="tag-breve">em breve</span>') : ''}</span>
+    ${breve ? (d.calcLink ? '<span class="tag-calc">calculadora pronta</span>' : '<span class="tag-breve">em breve</span>') : ''}</span>
   </a>`;
 }
 
@@ -203,7 +203,7 @@ function viewDiagnostico(id) {
       ${d.gravidade === 'vermelho' ? '<span class="grav">sala vermelha</span>' : ''}</div>`;
 
   if (d.status === 'em-breve') {
-    main.innerHTML = cab + `${d.calc ? `<a class="btn-calc" href="#/c/${d.calc}">🧮 Abrir ${esc(calcPorId[d.calc].nome)}</a>` : ''}
+    main.innerHTML = cab + `${d.calcLink ? `<a class="btn-calc" href="#/c/${d.calcLink}">🧮 Abrir ${esc(calcPorId[d.calcLink].nome)}</a>` : ''}
       <div class="breve-box">Conduta em construção. Este diagnóstico já está catalogado para a busca e o conteúdo completo entra nas próximas fases.</div>
       ${blocoSinonimos(d)}`;
     ligarComuns(d);
@@ -212,6 +212,7 @@ function viewDiagnostico(id) {
 
   main.innerHTML = cab + `
     <p class="resumo">${d.resumo}</p>
+    ${d.calcLink ? `<a class="btn-calc" href="#/c/${d.calcLink}">🧮 Abrir ${esc(calcPorId[d.calcLink].nome)}</a>` : ''}
     <div class="peso-rapido">
       <label>Peso <input id="peso-rapido" inputmode="decimal" value="${esc(paciente.get().peso ?? '')}" placeholder="kg"> kg</label>
       <a href="#/paciente">ficha completa ›</a>

@@ -27,11 +27,15 @@ App pessoal de apoio ao plantão de emergência: condutas, prescrições com dos
   - Crise convulsiva / estado de mal (BZD, fenitoína/levetiracetam/valproato, refratário)
   - Crise hipertensiva (urgência x emergência; dissecção, EAP, SCA, AVC, eclâmpsia, simpatomiméticos)
 
+## Recursos (Fase 4A)
+- 15 condutas completas: hipercalemia, hipoglicemia, EHH, asma, DPOC, TEP (com D-dímero ajustado à idade), FA, taquiarritmias, bradiarritmias, HDA, choque, PAC (com CURB-65), intoxicação por BZD/opioide, agitação psicomotora, abstinência alcoólica
+
 ## Estrutura
 - `js/data/diagnosticos.js` — conteúdo clínico (cada dose com fonte)
 - `js/search.js` — busca
 - `js/patient.js` — ficha do paciente e cálculos de dose
 - `js/calcs/` — calculadoras
+- `js/data/condutas-*.js` — condutas por bloco
 - `js/data/fluxos.js` e `js/fluxo.js` — fluxogramas e motor
 - `js/app.js` — telas
 

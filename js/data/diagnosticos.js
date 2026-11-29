@@ -3,6 +3,7 @@
 // Doses: sempre com fonte. Revisar antes de usar.
 import { num, fmt, porKg, mlhPorMcgKgMin, mlhPorMcgMin, mlhPorUKgH } from '../patient.js';
 import { FLUXOS } from './fluxos.js';
+import { CONDUTAS_A } from './condutas-a.js';
 
 const FALTA = '<span class="falta">informe o peso</span>';
 
@@ -260,10 +261,10 @@ const EM_BREVE = [
 
 // Diagnósticos que já têm calculadora pronta
 const LINK_CALC = { sri: 'calc-sri', sedacao: 'calc-bic', choque: 'calc-bic', hipocalemia: 'calc-k', hiponatremia: 'calc-na', hipernatremia: 'calc-na' };
-EM_BREVE.forEach(d => { if (LINK_CALC[d.id]) d.calc = LINK_CALC[d.id]; });
+EM_BREVE.forEach(d => { if (LINK_CALC[d.id]) d.calcLink = LINK_CALC[d.id]; });
 
 // Fluxogramas (Fase 3) completam os diagnósticos catalogados
-FLUXOS.forEach(f => {
+[...FLUXOS, ...CONDUTAS_A].forEach(f => {
   const d = EM_BREVE.find(x => x.id === f.id);
   if (d) { Object.assign(d, f); delete d.status; }
 });
