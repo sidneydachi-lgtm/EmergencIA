@@ -237,3 +237,29 @@ summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--txt2)
 .ev { display: flex; flex-direction: column; font-size: 13px; padding: 4px 0; border-top: 1px solid var(--linha); }
 .ev span { color: var(--txt2); font-size: 11px; }
 .pcr-bts2 { display: flex; gap: 8px; margin-top: 8px; }
+
+/* Scores */
+.score-res { position: sticky; top: 112px; z-index: 4; margin: 8px 0; }
+.sc-total { display: flex; justify-content: space-between; align-items: baseline; background: var(--bg2); border: 2px solid var(--acento2); border-radius: var(--raio) var(--raio) 0 0; padding: 8px 14px; }
+.sc-total b { font-size: 26px; color: var(--calc); }
+.sc-total.atenc { border-color: var(--amar); } .sc-total.grave { border-color: var(--verm); }
+.sc-int { background: var(--bg3); border-radius: 0 0 var(--raio) var(--raio); padding: 8px 14px; font-size: 14px; }
+.sc-int.atenc { color: var(--amar); } .sc-int.grave { color: var(--verm); font-weight: 600; }
+.score-itens { padding-top: 8px; }
+.sc-sim { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--linha); font-size: 15px; }
+.sc-sim:first-child { border-top: 0; }
+.sc-sim input { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.sc-sim span { flex: 1; } .sc-sim b { color: var(--txt2); font-size: 13px; }
+.sc-ajuda { font-size: 12px; color: var(--txt2); margin: -4px 0 6px 30px; }
+.sc-op { padding: 10px 0; border-top: 1px solid var(--linha); }
+.sc-op:first-child { border-top: 0; }
+.sc-op-t { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.sc-op .sc-ajuda { margin-left: 0; }
+.sc-bts { display: flex; flex-direction: column; gap: 5px; }
+.sc-bts button { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--linha); background: var(--bg); font-size: 14px; }
+.sc-bts button b { color: var(--txt2); }
+.sc-bts button.on { background: var(--acento2); border-color: var(--acento2); color: #fff; } .sc-bts button.on b { color: #fff; }
+.sc-num { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--linha); }
+.sc-num input { width: 110px; padding: 8px; border-radius: 8px; border: 1px solid var(--linha); background: var(--bg); text-align: center; }
+.sc-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.sc-links .chip-sel { font-size: 13px; }

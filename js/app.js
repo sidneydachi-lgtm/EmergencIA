@@ -1,7 +1,7 @@
 // EmergêncIA — app principal (roteador e telas)
 import { DIAGNOSTICOS, porId } from './data/diagnosticos.js';
 import { SISTEMAS } from './data/sistemas.js';
-import { CALCS, calcPorId } from './calcs/index.js';
+import { CALCS, SCORES, SCORES_DO_DIAG, calcPorId } from './calcs/index.js';
 import { buildIndex, search, norm } from './search.js';
 import { DROGAS, ALIAS_DROGA } from './calcs/bic.js';
 import { renderFluxo } from './fluxo.js';
@@ -19,7 +19,7 @@ const store = {
 let favoritos = store.get('favoritos', []);
 let recentes = store.get('recentes', []);
 let meusSinonimos = store.get('sinonimos', {});
-const TODOS = [...DIAGNOSTICOS, ...CALCS];
+const TODOS = [...DIAGNOSTICOS, ...CALCS, ...SCORES];
 const reindex = () => buildIndex(TODOS, meusSinonimos);
 let index = reindex();
 
@@ -43,7 +43,7 @@ function itemLista(d, extra = '') {
   return `<a class="item ${breve ? 'breve' : ''} ${isCalc ? 'item-calc' : ''}" href="${isCalc ? `#/c/${d.id}` : `#/d/${d.id}`}">
     <span class="item-nome">${esc(d.nome)}${extra}</span>
     <span class="item-meta">${(d.siglas || []).slice(0, 4).map(s => `<span class="sigla">${esc(s)}</span>`).join('')}
-    ${isCalc ? '<span class="tag-calc">calculadora</span>' : ''}${d.fluxo ? '<span class="tag-fluxo">fluxograma</span>' : ''}
+    ${isCalc ? `<span class="tag-calc">${d.grupo === 'score' ? 'score' : 'calculadora'}</span>` : ''}${d.fluxo ? '<span class="tag-fluxo">fluxograma</span>' : ''}
     ${breve ? (d.calcLink ? '<span class="tag-calc">calculadora pronta</span>' : '<span class="tag-breve">em breve</span>') : ''}</span>
   </a>`;
 }
@@ -97,13 +97,14 @@ function viewHome() {
     <h2>Fluxogramas</h2>
     <div class="grade">${DIAGNOSTICOS.filter(d => d.fluxo).map(d => `<a class="sis" href="#/d/${d.id}"><span class="sis-ic">🔀</span><span>${esc(d.siglas?.[0] && d.siglas[0].length <= 5 && !d.nome.startsWith(d.siglas[0]) ? d.siglas[0] + ' · ' : '')}${esc(d.nome)}</span></a>`).join('')}</div>
     <h2>Calculadoras</h2>
-    <div class="grade calcs">${CALCS.map(c => `<a class="sis" href="#/c/${c.id}"><span class="sis-ic">🧮</span><span>${esc(c.nome.split(' (')[0])}</span></a>`).join('')}</div>
+    <div class="grade calcs">${CALCS.map(c => `<a class="sis" href="#/c/${c.id}"><span class="sis-ic">🧮</span><span>${esc(c.nome.split(' (')[0])}</span></a>`).join('')}
+      <a class="sis" href="#/scores"><span class="sis-ic">📊</span><span>Scores clínicos</span><span class="sis-n">${SCORES.length}</span></a></div>
     <h2>Por sistema</h2>
     <div class="grade">${SISTEMAS.map(s => {
       const n = DIAGNOSTICOS.filter(d => d.sistema === s.id).length;
       return `<a class="sis" href="#/s/${s.id}"><span class="sis-ic">${s.icone}</span><span>${esc(s.nome)}</span><span class="sis-n">${n}</span></a>`;
     }).join('')}</div>
-    <p class="rodape">${prontos} condutas · ${DIAGNOSTICOS.filter(d => d.fluxo).length} fluxogramas · ${CALCS.length} calculadoras · <a href="#/sobre">Sobre e avisos</a></p>`;
+    <p class="rodape">${prontos} condutas · ${DIAGNOSTICOS.filter(d => d.fluxo).length} fluxogramas · ${CALCS.length} calculadoras · ${SCORES.length} scores · <a href="#/sobre">Sobre e avisos</a></p>`;
 }
 
 function cardPaciente() {
@@ -213,6 +214,7 @@ function viewDiagnostico(id) {
   main.innerHTML = cab + `
     <p class="resumo">${d.resumo}</p>
     ${d.calcLink ? `<a class="btn-calc" href="#/c/${d.calcLink}">🧮 Abrir ${esc(calcPorId[d.calcLink].nome)}</a>` : ''}
+    ${SCORES_DO_DIAG[d.id] ? `<div class="sc-links">${SCORES_DO_DIAG[d.id].map(id => `<a class="chip-sel" href="#/c/${id}">📊 ${esc(calcPorId[id].nome)}</a>`).join('')}</div>` : ''}
     <div class="peso-rapido">
       <label>Peso <input id="peso-rapido" inputmode="decimal" value="${esc(paciente.get().peso ?? '')}" placeholder="kg"> kg</label>
       <a href="#/paciente">ficha completa ›</a>
@@ -326,6 +328,11 @@ function viewCalc(id, arg) {
   if (typeof off === 'function') limpezaTela = off;
 }
 
+function viewScores() {
+  main.innerHTML = `<a class="voltar" href="#/">‹ Início</a><h1>📊 Scores clínicos</h1>
+    <div class="lista">${SCORES.map(sc => itemLista(sc)).join('')}</div>`;
+}
+
 function viewSobre() {
   main.innerHTML = `<a class="voltar" href="#/">‹ Início</a><h1>Sobre o EmergêncIA</h1>
     <section class="sec"><ul>
@@ -347,6 +354,7 @@ function route() {
   if (rota === 'd') viewDiagnostico(arg);
   else if (rota === 's') viewSistema(arg);
   else if (rota === 'c') viewCalc(arg, arg2);
+  else if (rota === 'scores') viewScores();
   else if (rota === 'paciente') viewPaciente();
   else if (rota === 'sobre') viewSobre();
   else viewHome();
