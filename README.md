@@ -17,11 +17,22 @@ App pessoal de apoio ao plantão de emergência: condutas, prescrições com dos
 - Distúrbios do sódio: Adrogué-Madias, NaCl 3% (bolus e infusão), déficit de água livre, limites de correção
 - Calculadoras aparecem na busca (ex.: "nora", "precedex", "SRI", "sódio baixo")
 
+## Recursos (Fase 3)
+- Fluxogramas interativos (toque nas respostas; histórico clicável para voltar a qualquer passo), com doses calculadas pelo peso:
+  - PCR (ACLS) com cronômetro de ciclos de 2 min, tempo desde a adrenalina, registro de eventos copiável
+  - Sepse e choque séptico (pacote da 1ª hora, ATB por foco, vasopressores)
+  - SCA (IAMCSST: angioplastia x fibrinólise com tenecteplase/alteplase por peso e idade; sem supra: estratificação)
+  - AVC (hemorragia, trombólise IV, trombectomia, medidas gerais)
+  - Anafilaxia (adrenalina IM por peso, refratária, alta)
+  - Crise convulsiva / estado de mal (BZD, fenitoína/levetiracetam/valproato, refratário)
+  - Crise hipertensiva (urgência x emergência; dissecção, EAP, SCA, AVC, eclâmpsia, simpatomiméticos)
+
 ## Estrutura
 - `js/data/diagnosticos.js` — conteúdo clínico (cada dose com fonte)
 - `js/search.js` — busca
 - `js/patient.js` — ficha do paciente e cálculos de dose
 - `js/calcs/` — calculadoras
+- `js/data/fluxos.js` e `js/fluxo.js` — fluxogramas e motor
 - `js/app.js` — telas
 
 > Ferramenta de apoio. Confira doses, diluições e contraindicações antes de prescrever.

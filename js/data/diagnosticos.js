@@ -2,6 +2,7 @@
 // Cada item de texto pode ser string ou função (paciente) => string (HTML confiável, escrito por nós).
 // Doses: sempre com fonte. Revisar antes de usar.
 import { num, fmt, porKg, mlhPorMcgKgMin, mlhPorMcgMin, mlhPorUKgH } from '../patient.js';
+import { FLUXOS } from './fluxos.js';
 
 const FALTA = '<span class="falta">informe o peso</span>';
 
@@ -260,6 +261,12 @@ const EM_BREVE = [
 // Diagnósticos que já têm calculadora pronta
 const LINK_CALC = { sri: 'calc-sri', sedacao: 'calc-bic', choque: 'calc-bic', hipocalemia: 'calc-k', hiponatremia: 'calc-na', hipernatremia: 'calc-na' };
 EM_BREVE.forEach(d => { if (LINK_CALC[d.id]) d.calc = LINK_CALC[d.id]; });
+
+// Fluxogramas (Fase 3) completam os diagnósticos catalogados
+FLUXOS.forEach(f => {
+  const d = EM_BREVE.find(x => x.id === f.id);
+  if (d) { Object.assign(d, f); delete d.status; }
+});
 
 export const DIAGNOSTICOS = [cad, eap, ...EM_BREVE];
 export const porId = Object.fromEntries(DIAGNOSTICOS.map(d => [d.id, d]));

@@ -199,3 +199,41 @@ summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--txt2)
 .chk-l { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin: 8px 0; color: var(--txt); }
 .chk-l input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
 #n-sexo, #n-sint { margin: 4px 0 6px; }
+
+/* Fase 3: fluxogramas */
+.tag-fluxo { font-size: 11px; color: var(--amar); border: 1px solid color-mix(in srgb, var(--amar) 50%, transparent); border-radius: 6px; padding: 0 6px; }
+.fluxo { margin-top: 12px; }
+.fluxo-hist { display: flex; flex-direction: column; gap: 4px; }
+.passo { display: flex; align-items: center; gap: 8px; text-align: left; background: var(--bg2); border: 1px solid var(--linha); border-radius: 10px; padding: 7px 10px; font-size: 13px; color: var(--txt2); }
+.passo-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--bg3); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.passo-t { flex: 1; }
+.passo-e { color: var(--acento); font-weight: 600; text-align: right; max-width: 45%; }
+.no { margin-top: 8px; background: var(--bg2); border: 2px solid var(--acento2); border-radius: var(--raio); padding: 12px 14px 14px; scroll-margin-top: 140px; }
+.no-pergunta { border-color: var(--amar); }
+.no-fim { border-color: color-mix(in srgb, var(--acento) 70%, var(--linha)); background: color-mix(in srgb, var(--acento) 6%, var(--bg2)); }
+.no-tipo { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--txt2); font-weight: 700; }
+.no h3 { margin: 4px 0 8px; font-size: 18px; line-height: 1.25; }
+.no-corpo ul { margin: 0; padding-left: 20px; } .no-corpo li { margin: 6px 0; } .no-corpo p { margin: 0 0 6px; color: var(--txt2); font-size: 14px; }
+.ops { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.op { padding: 13px 14px; border-radius: 10px; border: 1px solid var(--linha); background: var(--bg3); font-weight: 600; text-align: left; font-size: 15px; }
+.op.prox { background: var(--acento2); border-color: var(--acento2); color: #fff; text-align: center; }
+.op.verm { border-color: color-mix(in srgb, var(--verm) 60%, var(--linha)); background: color-mix(in srgb, var(--verm) 14%, var(--bg3)); }
+.op.verde { border-color: color-mix(in srgb, var(--acento) 60%, var(--linha)); background: color-mix(in srgb, var(--acento) 14%, var(--bg3)); }
+.fluxo-ctrl { display: flex; gap: 8px; margin-top: 10px; }
+.btn-sec2 { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--linha); background: transparent; color: var(--txt2); font-size: 14px; }
+.btn-sec2:disabled { opacity: .4; }
+/* Cronômetro PCR */
+.pcr { background: color-mix(in srgb, var(--verm) 8%, var(--bg2)); border: 1px solid color-mix(in srgb, var(--verm) 45%, var(--linha)); border-radius: var(--raio); padding: 10px 12px; margin-bottom: 10px; position: sticky; top: 112px; z-index: 5; }
+.pcr-topo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.pcr-r { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; color: var(--txt2); }
+.pcr-topo b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.pisca { color: var(--verm); animation: pisca 1s steps(2) infinite; font-size: 16px !important; }
+@keyframes pisca { 50% { opacity: .35; } }
+.pcr-bts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.pcr-b { padding: 9px 4px; border-radius: 9px; border: 1px solid var(--linha); background: var(--bg3); font-size: 13px; font-weight: 600; }
+.pcr-b.verm { background: var(--verm); border-color: var(--verm); color: #fff; }
+.pcr-b.verde { background: var(--acento2); border-color: var(--acento2); color: #fff; }
+.pcr-log { margin-top: 8px; padding: 6px 10px; }
+.ev { display: flex; flex-direction: column; font-size: 13px; padding: 4px 0; border-top: 1px solid var(--linha); }
+.ev span { color: var(--txt2); font-size: 11px; }
+.pcr-bts2 { display: flex; gap: 8px; margin-top: 8px; }

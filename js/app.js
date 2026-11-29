@@ -4,6 +4,7 @@ import { SISTEMAS } from './data/sistemas.js';
 import { CALCS, calcPorId } from './calcs/index.js';
 import { buildIndex, search, norm } from './search.js';
 import { DROGAS, ALIAS_DROGA } from './calcs/bic.js';
+import { renderFluxo } from './fluxo.js';
 import { paciente, num, fmt, clcr, pesoIdeal, imc, resumo, temPeso } from './patient.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -42,7 +43,7 @@ function itemLista(d, extra = '') {
   return `<a class="item ${breve ? 'breve' : ''} ${isCalc ? 'item-calc' : ''}" href="${isCalc ? `#/c/${d.id}` : `#/d/${d.id}`}">
     <span class="item-nome">${esc(d.nome)}${extra}</span>
     <span class="item-meta">${(d.siglas || []).slice(0, 4).map(s => `<span class="sigla">${esc(s)}</span>`).join('')}
-    ${isCalc ? '<span class="tag-calc">calculadora</span>' : ''}
+    ${isCalc ? '<span class="tag-calc">calculadora</span>' : ''}${d.fluxo ? '<span class="tag-fluxo">fluxograma</span>' : ''}
     ${breve ? (d.calc ? '<span class="tag-calc">calculadora pronta</span>' : '<span class="tag-breve">em breve</span>') : ''}</span>
   </a>`;
 }
@@ -93,6 +94,8 @@ function viewHome() {
     ${cardPaciente()}
     ${favs.length ? `<h2>★ Favoritos</h2><div class="lista">${favs.map(d => itemLista(d)).join('')}</div>` : ''}
     ${recs.length ? `<h2>Recentes</h2><div class="lista">${recs.map(d => itemLista(d)).join('')}</div>` : ''}
+    <h2>Fluxogramas</h2>
+    <div class="grade">${DIAGNOSTICOS.filter(d => d.fluxo).map(d => `<a class="sis" href="#/d/${d.id}"><span class="sis-ic">🔀</span><span>${esc(d.siglas?.[0] && d.siglas[0].length <= 5 ? d.siglas[0] + ' · ' : '')}${esc(d.nome)}</span></a>`).join('')}</div>
     <h2>Calculadoras</h2>
     <div class="grade calcs">${CALCS.map(c => `<a class="sis" href="#/c/${c.id}"><span class="sis-ic">🧮</span><span>${esc(c.nome.split(' (')[0])}</span></a>`).join('')}</div>
     <h2>Por sistema</h2>
@@ -213,6 +216,7 @@ function viewDiagnostico(id) {
       <label>Peso <input id="peso-rapido" inputmode="decimal" value="${esc(paciente.get().peso ?? '')}" placeholder="kg"> kg</label>
       <a href="#/paciente">ficha completa ›</a>
     </div>
+    ${d.fluxo ? '<div id="fluxo-host"></div>' : ''}
     <div id="dyn"></div>
     ${(d.calc || []).map(blocoCalc).join('')}
     <div id="dyn2"></div>
@@ -225,7 +229,7 @@ function viewDiagnostico(id) {
     const sec = s => `<section class="sec ${s.destaque ? 'destaque' : ''}"><h2>${esc(s.titulo)}</h2><ul>${s.itens.map(i => `<li>${val(i, p)}</li>`).join('')}</ul></section>`;
     $('#dyn').innerHTML =
       (p.alergias ? `<div class="alergia-box">⚠ Alergias registradas: <b>${esc(p.alergias)}</b></div>` : '') +
-      (!temPeso(p) ? '<div class="sem-peso">Informe o peso para ver as doses calculadas.</div>' : '') +
+      (!temPeso(p) && !d.fluxo ? '<div class="sem-peso">Informe o peso para ver as doses calculadas.</div>' : '') +
       (d.secoes || []).map(sec).join('') +
       (d.prescricao?.length ? `<section class="sec presc"><div class="presc-cab"><h2>Prescrição sugerida</h2><button id="copiar" class="btn-mini">Copiar</button></div>
         <ol>${d.prescricao.map(i => `<li>${val(i, p)}</li>`).join('')}</ol></section>` : '');
@@ -234,7 +238,8 @@ function viewDiagnostico(id) {
   };
   renderDyn();
   const off = paciente.onChange(renderDyn);
-  limpezaTela = off;
+  const offFluxo = d.fluxo ? renderFluxo($('#fluxo-host'), d.fluxo) : null;
+  limpezaTela = () => { off(); offFluxo && offFluxo(); };
 
   $('#peso-rapido').addEventListener('input', e => paciente.set({ peso: e.target.value.trim() || null }));
   main.querySelectorAll('.calc-box').forEach(ligarCalc(d));
