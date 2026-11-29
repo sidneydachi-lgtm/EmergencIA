@@ -274,3 +274,13 @@ summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--txt2)
 .sec-ped > summary { padding: 12px 14px; font-size: 15px; color: var(--txt); }
 .sec-ped > div { padding: 0 14px 10px; }
 .sec-ped .der small { font-weight: 400; }
+
+/* Perguntar ao Claude */
+.btn-claude { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding: 12px 14px; border-radius: var(--raio); background: color-mix(in srgb, #d97757 18%, var(--bg2)); border: 1px solid color-mix(in srgb, #d97757 55%, var(--linha)); color: var(--txt); font-weight: 600; }
+.btn-claude .sub { font-weight: 400; font-size: 13px; }
+.btn-claude.mini { display: inline-flex; flex-direction: row; padding: 8px 12px; font-size: 14px; margin: 6px 0 4px; }
+.cl-txt { width: 100%; min-height: 150px; padding: 10px; border-radius: 10px; border: 1px solid var(--linha); background: var(--bg); color: var(--txt); font: inherit; font-size: 15px; resize: vertical; }
+.cl-file { font-size: 14px; color: var(--txt2); }
+.cl-prev { max-width: 100%; border-radius: 10px; margin-top: 8px; }
+.cl-enviar { width: 100%; border: 0; font-size: 16px; text-align: center; cursor: pointer; }
+.vazio-busca .btn-calc { display: inline-block; }

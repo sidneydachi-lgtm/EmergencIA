@@ -42,6 +42,12 @@ App pessoal de apoio ao plantão de emergência: condutas, prescrições com dos
 - Sinais vitais de referência, volumes, Holliday-Segar, via aérea (TOT, lâmina, máscara laríngea)
 - PCR/arritmias (PALS), SRI, convulsão/estado de mal, anafilaxia, asma/crupe/bronquiolite, analgesia e antitérmicos (gotas pelas apresentações usuais), antibióticos comuns, planos A/B/C do Ministério da Saúde, CAD pediátrica
 
+## Perguntar ao Claude
+- Botão na tela inicial, em cada conduta, em cada calculadora e na busca sem resultado
+- Modelos prontos (conduta e prescrição, caso, conferir dose, exame, gasometria, internar ou alta)
+- Inclui opcionalmente os dados da ficha (idade, sexo, peso, creatinina, ClCr, gestante, alergias) e abre o Claude com a pergunta pronta; imagem pelo menu de compartilhar
+- Nada é enviado por este app (sem API); não incluir dados que identifiquem o paciente
+
 ## Estrutura
 - `js/data/diagnosticos.js` — conteúdo clínico (cada dose com fonte)
 - `js/search.js` — busca

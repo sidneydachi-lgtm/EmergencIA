@@ -5,6 +5,7 @@ import { CALCS, SCORES, SCORES_DO_DIAG, calcPorId } from './calcs/index.js';
 import { buildIndex, search, norm } from './search.js';
 import { DROGAS, ALIAS_DROGA } from './calcs/bic.js';
 import { renderFluxo } from './fluxo.js';
+import { viewClaude } from './claude.js';
 import { paciente, num, fmt, clcr, pesoIdeal, imc, resumo, temPeso } from './patient.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -52,7 +53,8 @@ function renderBusca(q) {
   const res = search(index, q);
   if (!res.length) {
     main.innerHTML = `<div class="vazio-busca"><p>Nada encontrado para <b>${esc(q)}</b>.</p>
-      <p class="sub">Tente a sigla (ex.: CAD, EAP, PCR) ou parte do nome.</p></div>`;
+      <p class="sub">Tente a sigla (ex.: CAD, EAP, PCR) ou parte do nome.</p>
+      <a class="btn-calc" href="#/claude?q=${encodeURIComponent(q)}">💬 Perguntar ao Claude</a></div>`;
     return;
   }
   main.innerHTML = `<div class="lista">${res.map(r => {
@@ -92,6 +94,7 @@ function viewHome() {
   const prontos = DIAGNOSTICOS.filter(d => d.status !== 'em-breve').length;
   main.innerHTML = `
     ${cardPaciente()}
+    <a class="btn-claude" href="#/claude">💬 Perguntar ao Claude <span class="sub">caso, dose, exame, conduta</span></a>
     ${favs.length ? `<h2>★ Favoritos</h2><div class="lista">${favs.map(d => itemLista(d)).join('')}</div>` : ''}
     ${recs.length ? `<h2>Recentes</h2><div class="lista">${recs.map(d => itemLista(d)).join('')}</div>` : ''}
     <h2>Fluxogramas</h2>
@@ -213,6 +216,7 @@ function viewDiagnostico(id) {
 
   main.innerHTML = cab + `
     <p class="resumo">${d.resumo}</p>
+    <a class="btn-claude mini" href="#/claude?ctx=${d.id}">💬 Perguntar ao Claude sobre este caso</a>
     ${d.calcLink ? `<a class="btn-calc" href="#/c/${d.calcLink}">🧮 Abrir ${esc(calcPorId[d.calcLink].nome)}</a>` : ''}
     ${SCORES_DO_DIAG[d.id] ? `<div class="sc-links">${SCORES_DO_DIAG[d.id].map(id => `<a class="chip-sel" href="#/c/${id}">📊 ${esc(calcPorId[id].nome)}</a>`).join('')}</div>` : ''}
     <div class="peso-rapido">
@@ -323,7 +327,8 @@ function viewCalc(id, arg) {
   if (!c) return viewHome();
   recentes = [id, ...recentes.filter(x => x !== id)].slice(0, 12);
   store.set('recentes', recentes);
-  main.innerHTML = `<a class="voltar" href="javascript:history.back()">‹ Voltar</a><div id="calc-host"></div>`;
+  main.innerHTML = `<a class="voltar" href="javascript:history.back()">‹ Voltar</a><div id="calc-host"></div>
+    <a class="btn-claude mini" href="#/claude?ctx=${id}">💬 Perguntar ao Claude sobre isto</a>`;
   const off = c.render($('#calc-host'), arg);
   if (typeof off === 'function') limpezaTela = off;
 }
@@ -349,12 +354,19 @@ let limpezaTela = null;
 function route() {
   if (limpezaTela) { limpezaTela(); limpezaTela = null; }
   if (qInput.value.trim()) { qInput.value = ''; $('#q-limpar').hidden = true; }
-  const [, rota, arg, arg2] = (location.hash || '#/').split('/');
+  const [hashPath, qs] = (location.hash || '#/').split('?');
+  const params = new URLSearchParams(qs || '');
+  const [, rota, arg, arg2] = hashPath.split('/');
   window.scrollTo(0, 0);
   if (rota === 'd') viewDiagnostico(arg);
   else if (rota === 's') viewSistema(arg);
   else if (rota === 'c') viewCalc(arg, arg2);
   else if (rota === 'scores') viewScores();
+  else if (rota === 'claude') {
+    const ctx = params.get('ctx');
+    const tema = ctx ? (porId[ctx]?.nome || calcPorId[ctx]?.nome || '') : '';
+    viewClaude(main, { pre: params.get('q') || '', tema }, toast);
+  }
   else if (rota === 'paciente') viewPaciente();
   else if (rota === 'sobre') viewSobre();
   else viewHome();
