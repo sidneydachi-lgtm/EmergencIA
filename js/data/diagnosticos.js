@@ -81,14 +81,14 @@ const cad = {
         '<b>K &lt; 3,5</b>: <u>não iniciar insulina</u>. KCl 10–20 mEq/h até K ≥ 3,5',
         '<b>K 3,5–5,0</b>: 20–30 mEq de KCl em cada litro de soro (meta K 4–5)',
         '<b>K > 5,0</b>: não repor; dosar a cada 2 h',
-        'KCl 19,1%: 1 mL ≈ 2,5 mEq (ampola de 10 mL ≈ 25 mEq). Em veia periférica, prefira até ~10 mEq/h',
+        'KCl 19,1%: 1 mL ≈ 2,5 mEq (ampola de 10 mL ≈ 25 mEq). Em veia periférica, prefira até ~10 mEq/h · <a href="#/c/calc-k">calculadora de potássio ›</a>',
       ],
     },
   ],
   prescricao: [
     () => 'Dieta zero até a resolução (liberar quando estiver alerta e sem vômitos)',
     p => `SF 0,9% (ou Ringer lactato) 15–20 mL/kg = ${faixaKg(p, 15, 20, 'mL')} IV na 1ª hora (habitualmente 1–1,5 L). Depois 250–500 mL/h, conforme volemia e Na corrigido`,
-    p => `Insulina regular 100 UI + SF 0,9% 100 mL (1 UI/mL), em BIC a 0,1 UI/kg/h = ${mlh(mlhPorUKgH(0.1, 1, p))}. Bolus IV opcional de 0,1 UI/kg = ${kg(p, 0.1, 'UI')}. <b>Só iniciar com K ≥ 3,5</b>`,
+    p => `Insulina regular 100 UI + SF 0,9% 100 mL (1 UI/mL), em BIC a 0,1 UI/kg/h = ${mlh(mlhPorUKgH(0.1, 1, p))}. Bolus IV opcional de 0,1 UI/kg = ${kg(p, 0.1, 'UI')}. <b>Só iniciar com K ≥ 3,5</b> · <a href="#/c/calc-bic/insulina">BIC ›</a>`,
     () => 'Meta: queda da glicemia de 50–75 mg/dL/h. Se cair menos que isso, rever a hidratação e aumentar a infusão',
     p => `Glicemia &lt; 250 mg/dL: reduzir a insulina para 0,05 UI/kg/h = ${mlh(mlhPorUKgH(0.05, 1, p))} e associar SG 5% (ou SG 10%) 150–250 mL/h, mantendo a glicemia em 150–200 mg/dL até a acidose resolver`,
     () => 'KCl 19,1% conforme o K sérico (ver quadro acima)',
@@ -165,7 +165,7 @@ const eap = {
     () => 'Paciente sentado (cabeceira elevada, pernas pendentes), monitorização contínua, acesso venoso calibroso',
     () => 'O₂ se SatO₂ &lt; 90%. <b>VNI precoce</b> se houver desconforto: CPAP 5–10 cmH₂O ou BiPAP (IPAP 10–15 / EPAP 5–8), FiO₂ para SatO₂ ≥ 90%',
     () => 'Furosemida 10 mg/mL: 40–80 mg IV em bolus (4–8 mL). Se já usa diurético: 1 a 2,5× a dose oral diária, IV. Reavaliar diurese em 2–6 h (meta > 100–150 mL/h)',
-    () => `Nitroglicerina 50 mg (10 mL) + SG 5% 240 mL (200 mcg/mL): iniciar 10–20 mcg/min = <b class="calc">${fmt(mlhPorMcgMin(10, 200))}–${fmt(mlhPorMcgMin(20, 200))} mL/h</b>. Aumentar 10–20 mcg/min a cada 3–5 min, até no máx. 200 mcg/min (<b class="calc">${fmt(mlhPorMcgMin(200, 200), 0)} mL/h</b>). Usar se PAS > 110`,
+    () => `Nitroglicerina 50 mg (10 mL) + SG 5% 240 mL (200 mcg/mL): iniciar 10–20 mcg/min = <b class="calc">${fmt(mlhPorMcgMin(10, 200))}–${fmt(mlhPorMcgMin(20, 200))} mL/h</b>. Aumentar 10–20 mcg/min a cada 3–5 min, até no máx. 200 mcg/min (<b class="calc">${fmt(mlhPorMcgMin(200, 200), 0)} mL/h</b>). Usar se PAS > 110 · <a href="#/c/calc-bic/tridil">BIC ›</a>`,
     () => 'Sem acesso venoso: dinitrato de isossorbida 5 mg SL, podendo repetir a cada 5–10 min, ou nitroglicerina spray SL',
     p => `PA muito elevada (EAP hipertensivo): nitroprussiato 50 mg + SG 5% 250 mL (200 mcg/mL), 0,3–0,5 mcg/kg/min = ${p && num(p.peso) > 0 ? `<b class="calc">${fmt(mlhPorMcgKgMin(0.3, 200, p))}–${fmt(mlhPorMcgKgMin(0.5, 200, p))} mL/h</b>` : FALTA}. Titular até 10 mcg/kg/min; proteger da luz`,
     () => 'Morfina: <b>não usar de rotina</b> (associada a mais IOT e mortalidade)',
@@ -256,6 +256,10 @@ const EM_BREVE = [
   s('sedacao', 'Sedação e analgesia contínua', 'proc', ['BIC'], ['fentanil', 'midazolam', 'propofol', 'sedacao continua']),
   s('cardioversao', 'Cardioversão e desfibrilação', 'proc', ['CVE'], ['choque', 'desfibrilar', 'cardioverter']),
 ];
+
+// Diagnósticos que já têm calculadora pronta
+const LINK_CALC = { sri: 'calc-sri', sedacao: 'calc-bic', choque: 'calc-bic', hipocalemia: 'calc-k', hiponatremia: 'calc-na', hipernatremia: 'calc-na' };
+EM_BREVE.forEach(d => { if (LINK_CALC[d.id]) d.calc = LINK_CALC[d.id]; });
 
 export const DIAGNOSTICOS = [cad, eap, ...EM_BREVE];
 export const porId = Object.fromEntries(DIAGNOSTICOS.map(d => [d.id, d]));

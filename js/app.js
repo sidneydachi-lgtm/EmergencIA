@@ -1,7 +1,9 @@
 // EmergêncIA — app principal (roteador e telas)
 import { DIAGNOSTICOS, porId } from './data/diagnosticos.js';
 import { SISTEMAS } from './data/sistemas.js';
-import { buildIndex, search } from './search.js';
+import { CALCS, calcPorId } from './calcs/index.js';
+import { buildIndex, search, norm } from './search.js';
+import { DROGAS, ALIAS_DROGA } from './calcs/bic.js';
 import { paciente, num, fmt, clcr, pesoIdeal, imc, resumo, temPeso } from './patient.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -16,7 +18,9 @@ const store = {
 let favoritos = store.get('favoritos', []);
 let recentes = store.get('recentes', []);
 let meusSinonimos = store.get('sinonimos', {});
-let index = buildIndex(DIAGNOSTICOS, meusSinonimos);
+const TODOS = [...DIAGNOSTICOS, ...CALCS];
+const reindex = () => buildIndex(TODOS, meusSinonimos);
+let index = reindex();
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const val = (item, p) => (typeof item === 'function' ? item(p) : item);
@@ -34,10 +38,12 @@ paciente.onChange(renderPacientePill);
 // ---------- Busca ----------
 function itemLista(d, extra = '') {
   const breve = d.status === 'em-breve';
-  return `<a class="item ${breve ? 'breve' : ''}" href="#/d/${d.id}">
+  const isCalc = d.tipo === 'calc';
+  return `<a class="item ${breve ? 'breve' : ''} ${isCalc ? 'item-calc' : ''}" href="${isCalc ? `#/c/${d.id}` : `#/d/${d.id}`}">
     <span class="item-nome">${esc(d.nome)}${extra}</span>
     <span class="item-meta">${(d.siglas || []).slice(0, 4).map(s => `<span class="sigla">${esc(s)}</span>`).join('')}
-    ${breve ? '<span class="tag-breve">em breve</span>' : ''}</span>
+    ${isCalc ? '<span class="tag-calc">calculadora</span>' : ''}
+    ${breve ? (d.calc ? '<span class="tag-calc">calculadora pronta</span>' : '<span class="tag-breve">em breve</span>') : ''}</span>
   </a>`;
 }
 
@@ -50,7 +56,13 @@ function renderBusca(q) {
   }
   main.innerHTML = `<div class="lista">${res.map(r => {
     const via = r.via && r.via !== r.d.nome ? ` <span class="via">· ${esc(r.via)}</span>` : '';
-    return itemLista(r.d, via);
+    let html = itemLista(r.d, via);
+    if (r.d.id === 'calc-bic' && r.via) {
+      const nv = norm(r.via);
+      const dr = DROGAS.find(x => norm(x.nome) === nv) || DROGAS.find(x => x.id === ALIAS_DROGA[nv]);
+      if (dr) html = html.replace('href="#/c/calc-bic"', `href="#/c/calc-bic/${dr.id}"`);
+    }
+    return html;
   }).join('')}</div>`;
 }
 
@@ -75,18 +87,20 @@ function limparBusca() { qInput.value = ''; $('#q-limpar').hidden = true; route(
 // ---------- Telas ----------
 function viewHome() {
   const favs = favoritos.map(id => porId[id]).filter(Boolean);
-  const recs = recentes.map(id => porId[id]).filter(Boolean).slice(0, 6);
+  const recs = recentes.map(id => porId[id] || calcPorId[id]).filter(Boolean).slice(0, 6);
   const prontos = DIAGNOSTICOS.filter(d => d.status !== 'em-breve').length;
   main.innerHTML = `
     ${cardPaciente()}
     ${favs.length ? `<h2>★ Favoritos</h2><div class="lista">${favs.map(d => itemLista(d)).join('')}</div>` : ''}
     ${recs.length ? `<h2>Recentes</h2><div class="lista">${recs.map(d => itemLista(d)).join('')}</div>` : ''}
+    <h2>Calculadoras</h2>
+    <div class="grade calcs">${CALCS.map(c => `<a class="sis" href="#/c/${c.id}"><span class="sis-ic">🧮</span><span>${esc(c.nome.split(' (')[0])}</span></a>`).join('')}</div>
     <h2>Por sistema</h2>
     <div class="grade">${SISTEMAS.map(s => {
       const n = DIAGNOSTICOS.filter(d => d.sistema === s.id).length;
       return `<a class="sis" href="#/s/${s.id}"><span class="sis-ic">${s.icone}</span><span>${esc(s.nome)}</span><span class="sis-n">${n}</span></a>`;
     }).join('')}</div>
-    <p class="rodape">${prontos} condutas completas · ${DIAGNOSTICOS.length} diagnósticos catalogados · <a href="#/sobre">Sobre e avisos</a></p>`;
+    <p class="rodape">${prontos} condutas completas · ${CALCS.length} calculadoras · ${DIAGNOSTICOS.length} diagnósticos catalogados · <a href="#/sobre">Sobre e avisos</a></p>`;
 }
 
 function cardPaciente() {
@@ -186,7 +200,8 @@ function viewDiagnostico(id) {
       ${d.gravidade === 'vermelho' ? '<span class="grav">sala vermelha</span>' : ''}</div>`;
 
   if (d.status === 'em-breve') {
-    main.innerHTML = cab + `<div class="breve-box">Conduta em construção. Este diagnóstico já está catalogado para a busca e o conteúdo completo entra nas próximas fases.</div>
+    main.innerHTML = cab + `${d.calc ? `<a class="btn-calc" href="#/c/${d.calc}">🧮 Abrir ${esc(calcPorId[d.calc].nome)}</a>` : ''}
+      <div class="breve-box">Conduta em construção. Este diagnóstico já está catalogado para a busca e o conteúdo completo entra nas próximas fases.</div>
       ${blocoSinonimos(d)}`;
     ligarComuns(d);
     return;
@@ -266,7 +281,7 @@ function ligarComuns(d) {
   const salvarSin = lista => {
     meusSinonimos = { ...meusSinonimos, [d.id]: lista };
     store.set('sinonimos', meusSinonimos);
-    index = buildIndex(DIAGNOSTICOS, meusSinonimos);
+    index = reindex();
     const det = $('.meus-sin');
     det.outerHTML = blocoSinonimos(d);
     $('.meus-sin').open = true;
@@ -295,6 +310,16 @@ function toast(msg) {
   setTimeout(() => t.classList.remove('on'), 1800);
 }
 
+function viewCalc(id, arg) {
+  const c = calcPorId[id];
+  if (!c) return viewHome();
+  recentes = [id, ...recentes.filter(x => x !== id)].slice(0, 12);
+  store.set('recentes', recentes);
+  main.innerHTML = `<a class="voltar" href="javascript:history.back()">‹ Voltar</a><div id="calc-host"></div>`;
+  const off = c.render($('#calc-host'), arg);
+  if (typeof off === 'function') limpezaTela = off;
+}
+
 function viewSobre() {
   main.innerHTML = `<a class="voltar" href="#/">‹ Início</a><h1>Sobre o EmergêncIA</h1>
     <section class="sec"><ul>
@@ -311,10 +336,11 @@ let limpezaTela = null;
 function route() {
   if (limpezaTela) { limpezaTela(); limpezaTela = null; }
   if (qInput.value.trim()) { qInput.value = ''; $('#q-limpar').hidden = true; }
-  const [, rota, arg] = (location.hash || '#/').split('/');
+  const [, rota, arg, arg2] = (location.hash || '#/').split('/');
   window.scrollTo(0, 0);
   if (rota === 'd') viewDiagnostico(arg);
   else if (rota === 's') viewSistema(arg);
+  else if (rota === 'c') viewCalc(arg, arg2);
   else if (rota === 'paciente') viewPaciente();
   else if (rota === 'sobre') viewSobre();
   else viewHome();
