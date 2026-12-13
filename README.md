@@ -41,8 +41,25 @@ App pessoal de apoio ao plantão de emergência: condutas, prescrições com dos
 - **Meus modelos**: salve sua versão de uma prescrição; ela abre no lugar do padrão até você restaurar (tela `#/modelos`)
 - 6 temas novos: leptospirose, gastroenterite aguda, obstrução intestinal, PBE, síndrome gripal/SRAG, TVP
 
+## Fase 6: calculadoras
+- Gasometria: distúrbio primário, compensação (Winter etc.), ânion gap corrigido, delta/delta, gap osmolar, P/F, gradiente A-a e causas (GOLDMARK)
+- Na corrigido pela glicemia, cálcio corrigido + reposição, magnésio, bicarbonato, solução polarizante
+- Conversor de infusão (mL/h ↔ mcg/kg/min, mcg/min, mg/h, UI/h) com diluições prontas e **minhas soluções** salvas
+- Gotejamento, porcentagem → mg/mL, equivalência de corticoides, dose de DOAC por indicação e ClCr
+
+## Fase 7: modos guiados
+- CAD e sepse em etapas, com checklist e horário de cada item, registro de controle com recomendação automática, histórico e resumo copiável; atendimento fica salvo até encerrar
+- Modo PCR: escolha do ritmo inicial, cronômetro, "próxima ação" pelo número de choques/adrenalinas, 5H/5T
+
+## Fase 8: scores e procedimentos
+- 35 scores novos (54 no total), separados por especialidade
+- Checklists de IOT, drenagem torácica, toracocentese, paracentese, CVC guiado por USG e punção lombar, com descrição para o prontuário
+
+## Fase 9: nova tela inicial
+- Adulto/Pediatria, central de urgências, abas Conteúdo e Meu plantão, especialidades recolhíveis (condutas, scores, calculadoras e procedimentos), lista ou grade, estrela de favorito em qualquer card, barra inferior
+
 ## Scores clínicos
-- 19 scores: HEART, Wells TEP, PERC, Wells TVP, CHA₂DS₂-VA, HAS-BLED, NIHSS, qSOFA, NEWS2, Glasgow-Blatchford, BISAP, MASCC, CURB-65, Alvarado, ABCD², Child-Pugh, MELD-Na, CIWA-Ar, regra canadense de TC no TCE
+- 19 scores originais: HEART, Wells TEP, PERC, Wells TVP, CHA₂DS₂-VA, HAS-BLED, NIHSS, qSOFA, NEWS2, Glasgow-Blatchford, BISAP, MASCC, CURB-65, Alvarado, ABCD², Child-Pugh, MELD-Na, CIWA-Ar, regra canadense de TC no TCE
 - Atalhos nas condutas relacionadas e na busca
 
 ## Pediatria

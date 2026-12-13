@@ -3,6 +3,7 @@
 // total(v): opcional, cálculo próprio. v[id] = pts escolhidos (sim/op) ou número (num).
 // interp(total, v) -> { t: texto, cls: ''|'atenc'|'grave' }
 import { esc, fmt, num } from './ui.js';
+import { SCORES_2, DIAG_2, ESP_ANTIGOS } from './scores-2.js';
 
 const S = (id, nome, extra) => ({ id: 'score-' + id, tipo: 'calc', grupo: 'score', nome, ...extra });
 const sim = (id, r, pts = 1, ajuda) => ({ id, r, tipo: 'sim', pts, ajuda });
@@ -261,7 +262,7 @@ function renderScore(sc, el) {
       t = soma(Object.fromEntries(Object.entries(v).filter(([k]) => !k.endsWith('On'))));
       if (faltam) { el.querySelector('#sc-res').innerHTML = `<div class="sc-total"><span>Parcial</span><b>${fmt(t, 1)}</b></div><div class="sc-int">Responda os ${faltam} item(ns) de opções que faltam.</div>`; return; }
     }
-    if (t == null) { el.querySelector('#sc-res').innerHTML = '<div class="sc-int">Preencha os campos numéricos.</div>'; return; }
+    if (t == null) { el.querySelector('#sc-res').innerHTML = '<div class="sc-int">Responda os itens para calcular.</div>'; return; }
     const r = sc.interp(t, v);
     el.querySelector('#sc-res').innerHTML = `<div class="sc-total ${r.cls}"><span>Total</span><b>${fmt(t, 1)}</b></div><div class="sc-int ${r.cls}">${r.t}</div>`;
   };
@@ -281,6 +282,10 @@ function renderScore(sc, el) {
   el.querySelector('#sc-limpar').addEventListener('click', () => renderScore(sc, el));
   atualizar();
 }
+
+SCORES.forEach(sc => { sc.esp = sc.esp || ESP_ANTIGOS[sc.id] || 'geral'; });
+SCORES.push(...SCORES_2);
+Object.entries(DIAG_2).forEach(([d, l]) => { SCORES_DO_DIAG[d] = [...new Set([...(SCORES_DO_DIAG[d] || []), ...l])]; });
 
 SCORES.forEach(sc => {
   sc.descricao = sc.descricao || 'Score clínico';

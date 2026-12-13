@@ -77,7 +77,7 @@ const KEY_PCR = 'emergencia.pcr';
 const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const hora = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-function pcrTimer(el) {
+export function pcrTimer(el) {
   let st;
   try { st = JSON.parse(sessionStorage.getItem(KEY_PCR)); } catch {}
   st = st || { inicio: null, ciclo: null, adrena: null, eventos: [], choques: 0, nAdrena: 0, nCiclos: 0 };

@@ -2,7 +2,7 @@
 
 > Arquivo de retomada. Numa conversa nova com o Claude, diga "continua o EmergêncIA" e peça para ler este arquivo primeiro. Atualizar ao fim de cada sessão de trabalho.
 
-**Última atualização:** 13/12/2026, versão `emergencia-v0.9.0`
+**Última atualização:** 13/12/2026, versão `emergencia-v1.0.0`
 
 ## O que é
 App pessoal de apoio ao plantão de emergência, inspirado no app do PS Zerado. Tem como base o material do Google Drive. Uso próprio, sem plano de comercializar.
@@ -10,7 +10,7 @@ App pessoal de apoio ao plantão de emergência, inspirado no app do PS Zerado. 
 - **App:** https://sidneydachi-lgtm.github.io/EmergencIA/
 - O README tem o detalhe de cada fase.
 
-## O que já está pronto (fases 1 a 5)
+## O que já está pronto (fases 1 a 9)
 - Busca por diagnóstico, sigla ou sinônimo (ex.: "CAD", "EAP"). Ignora acentos e tolera erros de digitação.
 - Ficha do paciente (peso, idade, creatinina, gestante, alergias), com doses calculadas pelo peso.
 - **58 condutas completas**, cada dose com fonte (Fase 5 acrescentou leptospirose, gastroenterite, obstrução intestinal, PBE, síndrome gripal/SRAG e TVP).
@@ -27,10 +27,11 @@ App pessoal de apoio ao plantão de emergência, inspirado no app do PS Zerado. 
 
 ## Plano em andamento (inspirado nos prints do CalcMed, pasta "EmergencIA" do Drive)
 - ✅ Fase 5: prescrições hospitalares completas + temas novos.
-- Fase 6: gasometria com causas, eletrólitos (Na corrigido, Ca corrigido, Mg, bicarbonato, solução polarizante), conversores (mL/h ↔ mcg/kg/min, gotas, equivalência de corticoides, % → mg/mL), soluções personalizadas, dose de DOAC.
-- Fase 7: modos guiados com etapas e histórico (CAD, sepse, PCR por ritmo inicial).
-- Fase 8: ~35 scores novos + checklists de procedimentos (IOT, drenagem, toracocentese, paracentese, CVC, punção lombar).
-- Fase 9: nova tela inicial (central de urgências, Adulto/Pediatria, favoritos) e separação por especialidade de scores, condutas e calculadoras.
+- ✅ Fase 6: gasometria, eletrólitos, conversores, minhas soluções (`emergencia.solucoes`), corticoides, DOAC (`js/calcs/fase6.js`, motor `js/calcs/form.js`).
+- ✅ Fase 7: modos guiados CAD e sepse (`emergencia.modo.<id>`) e Modo PCR (`js/modos.js`, rota `#/m/<id>`).
+- ✅ Fase 8: 35 scores novos (`js/calcs/scores-2.js`, total 54) e 6 checklists de procedimento (`js/procs.js`, rota `#/p/<id>`).
+- ✅ Fase 9: nova home (Adulto/Pediatria, central de urgências, Conteúdo/Meu plantão, especialidades), páginas `#/calcs`, `#/scores`, `#/procs`, `#/fluxos` com filtro por especialidade, barra inferior. Campo `esp` em calculadoras e scores.
+- Próximas ideias: usar no plantão e ajustar o que faltar.
 - Não trazer: escala/finanças, perfil, módulo de ECG, IA interna.
 
 ## Ideias em aberto

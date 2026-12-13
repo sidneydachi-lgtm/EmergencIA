@@ -13,7 +13,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="css/styles.css">
-  <script>window.APP_VERSION = '0.9.0';</script>
+  <script>window.APP_VERSION = '1.0.0';</script>
 </head>
 <body>
   <header class="topo">
@@ -27,6 +27,13 @@
     </div>
   </header>
   <main id="main"></main>
+  <nav id="nav" class="nav-inf">
+    <a href="#/" data-r=""><span>🏠</span>Início</a>
+    <a href="#/scores" data-r="scores"><span>📊</span>Scores</a>
+    <a href="#/calcs" data-r="calcs"><span>🧮</span>Cálculos</a>
+    <a href="#/claude" data-r="claude"><span>💬</span>Claude</a>
+    <a href="#/paciente" data-r="paciente"><span>🧾</span>Ficha</a>
+  </nav>
   <div id="toast" class="toast" role="status"></div>
   <script type="module" src="js/app.js"></script>
 <a id="hubBack" href="/" aria-label="Voltar ao início dos apps" style="position:fixed;left:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:4px;padding:6px 10px 6px 7px;background:rgba(15,21,32,.7);color:#fff;font:600 12px/1 system-ui,sans-serif;text-decoration:none;border-radius:0 20px 20px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Início</a>
