@@ -33,6 +33,14 @@ App pessoal de apoio ao plantão de emergência: condutas, prescrições com dos
 ## Recursos (Fase 4B)
 - Todas as 52 condutas completas. Novas: AVC hemorrágico, HSA, cefaleia, vertigem (HINTS), rebaixamento de consciência (Glasgow), meningite, dissecção de aorta, tamponamento, pneumotórax, cardioversão, crise adrenal, crise tireotóxica/coma mixedematoso, hipocalemia, hiponatremia, hipernatremia, cálcio e magnésio (cálcio corrigido), LRA (KDIGO), HDB, pancreatite, encefalopatia hepática, ITU, neutropenia febril, angioedema, intoxicações (toxíndromes e antídotos), paracetamol (NAC), organofosforado/carbamato, SRI e sedação
 
+## Recursos (Fase 5): prescrição hospitalar
+- Aba **Conduta | Prescrição** em 56 condutas (todas, exceto SRI e cardioversão, que são procedimentos)
+- Prescrição completa no padrão de internação: dieta, acesso, hidratação, medicações com dose e vazão calculadas pela ficha (mL/h), profilaxia de TEV ajustada ao ClCr, glicemia capilar com escala, sinais vitais com critérios para comunicar o plantonista, exames, cuidados e fisioterapia
+- Checa alergia a dipirona na ficha; ajusta enoxaparina, oseltamivir e outros ao ClCr
+- Editar, remover e acrescentar itens; copiar um item ou a prescrição inteira (com cabeçalho do paciente)
+- **Meus modelos**: salve sua versão de uma prescrição; ela abre no lugar do padrão até você restaurar (tela `#/modelos`)
+- 6 temas novos: leptospirose, gastroenterite aguda, obstrução intestinal, PBE, síndrome gripal/SRAG, TVP
+
 ## Scores clínicos
 - 19 scores: HEART, Wells TEP, PERC, Wells TVP, CHA₂DS₂-VA, HAS-BLED, NIHSS, qSOFA, NEWS2, Glasgow-Blatchford, BISAP, MASCC, CURB-65, Alvarado, ABCD², Child-Pugh, MELD-Na, CIWA-Ar, regra canadense de TC no TCE
 - Atalhos nas condutas relacionadas e na busca

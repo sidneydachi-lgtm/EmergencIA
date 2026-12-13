@@ -6,6 +6,7 @@ import { buildIndex, search, norm } from './search.js';
 import { DROGAS, ALIAS_DROGA } from './calcs/bic.js';
 import { renderFluxo } from './fluxo.js';
 import { viewClaude } from './claude.js';
+import { renderPresc, viewModelos } from './presc.js';
 import { paciente, num, fmt, clcr, pesoIdeal, imc, resumo, temPeso } from './patient.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -107,7 +108,7 @@ function viewHome() {
       const n = DIAGNOSTICOS.filter(d => d.sistema === s.id).length;
       return `<a class="sis" href="#/s/${s.id}"><span class="sis-ic">${s.icone}</span><span>${esc(s.nome)}</span><span class="sis-n">${n}</span></a>`;
     }).join('')}</div>
-    <p class="rodape">${prontos} condutas · ${DIAGNOSTICOS.filter(d => d.fluxo).length} fluxogramas · ${CALCS.length} calculadoras · ${SCORES.length} scores · <a href="#/sobre">Sobre e avisos</a></p>`;
+    <p class="rodape">${prontos} condutas · ${DIAGNOSTICOS.filter(d => d.fluxo).length} fluxogramas · ${CALCS.length} calculadoras · ${SCORES.length} scores · ${DIAGNOSTICOS.filter(d => d.presc).length} prescrições · <a href="#/modelos">Meus modelos</a> · <a href="#/sobre">Sobre e avisos</a></p>`;
 }
 
 function cardPaciente() {
@@ -191,7 +192,7 @@ function renderDerivados() {
   $('#derivados').innerHTML = linhas.map(([a, b, cls]) => `<div class="der ${cls}"><span>${a}</span><b>${b}</b></div>`).join('');
 }
 
-function viewDiagnostico(id) {
+function viewDiagnostico(id, aba) {
   const d = porId[id];
   if (!d) return viewHome();
   recentes = [id, ...recentes.filter(x => x !== id)].slice(0, 12);
@@ -223,10 +224,16 @@ function viewDiagnostico(id) {
       <label>Peso <input id="peso-rapido" inputmode="decimal" value="${esc(paciente.get().peso ?? '')}" placeholder="kg"> kg</label>
       <a href="#/paciente">ficha completa ›</a>
     </div>
+    ${d.presc ? `<div class="abas" role="tablist">
+      <button class="aba" data-aba="conduta" role="tab">📋 Conduta</button>
+      <button class="aba" data-aba="presc" role="tab">💊 Prescrição</button></div>` : ''}
+    <div id="aba-conduta">
     ${d.fluxo ? '<div id="fluxo-host"></div>' : ''}
     <div id="dyn"></div>
     ${(d.calc || []).map(blocoCalc).join('')}
     <div id="dyn2"></div>
+    </div>
+    ${d.presc ? '<div id="aba-presc" hidden></div>' : ''}
     ${blocoSinonimos(d)}
     ${d.fontes?.length ? `<details class="fontes"><summary>Fontes</summary><ul>${d.fontes.map(f => `<li>${esc(f)}</li>`).join('')}</ul></details>` : ''}
     <p class="aviso">Ferramenta de apoio. Confira doses, diluições e contraindicações antes de prescrever.</p>`;
@@ -238,7 +245,7 @@ function viewDiagnostico(id) {
       (p.alergias ? `<div class="alergia-box">⚠ Alergias registradas: <b>${esc(p.alergias)}</b></div>` : '') +
       (!temPeso(p) && !d.fluxo ? '<div class="sem-peso">Informe o peso para ver as doses calculadas.</div>' : '') +
       (d.secoes || []).map(sec).join('') +
-      (d.prescricao?.length ? `<section class="sec presc"><div class="presc-cab"><h2>Prescrição sugerida</h2><button id="copiar" class="btn-mini">Copiar</button></div>
+      (d.prescricao?.length ? `<section class="sec presc"><div class="presc-cab"><h2>${d.presc ? 'Conduta imediata' : 'Prescrição sugerida'}</h2><button id="copiar" class="btn-mini">Copiar</button></div>
         <ol>${d.prescricao.map(i => `<li>${val(i, p)}</li>`).join('')}</ol></section>` : '');
     $('#dyn2').innerHTML = (d.secoesFinais || []).map(sec).join('');
     $('#copiar')?.addEventListener('click', () => copiarPrescricao(d));
@@ -246,7 +253,18 @@ function viewDiagnostico(id) {
   renderDyn();
   const off = paciente.onChange(renderDyn);
   const offFluxo = d.fluxo ? renderFluxo($('#fluxo-host'), d.fluxo) : null;
-  limpezaTela = () => { off(); offFluxo && offFluxo(); };
+  let offPresc = null;
+  if (d.presc) {
+    const mostrar = qual => {
+      main.querySelectorAll('.aba').forEach(b => b.classList.toggle('on', b.dataset.aba === qual));
+      $('#aba-conduta').hidden = qual !== 'conduta';
+      $('#aba-presc').hidden = qual !== 'presc';
+      if (qual === 'presc' && !offPresc) offPresc = renderPresc($('#aba-presc'), d, { toast });
+    };
+    main.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.aba)));
+    mostrar(aba === 'presc' ? 'presc' : 'conduta');
+  }
+  limpezaTela = () => { off(); offFluxo && offFluxo(); offPresc && offPresc(); };
 
   $('#peso-rapido').addEventListener('input', e => paciente.set({ peso: e.target.value.trim() || null }));
   main.querySelectorAll('.calc-box').forEach(ligarCalc(d));
@@ -358,7 +376,7 @@ function route() {
   const params = new URLSearchParams(qs || '');
   const [, rota, arg, arg2] = hashPath.split('/');
   window.scrollTo(0, 0);
-  if (rota === 'd') viewDiagnostico(arg);
+  if (rota === 'd') viewDiagnostico(arg, params.get('aba'));
   else if (rota === 's') viewSistema(arg);
   else if (rota === 'c') viewCalc(arg, arg2);
   else if (rota === 'scores') viewScores();
@@ -369,6 +387,7 @@ function route() {
   }
   else if (rota === 'paciente') viewPaciente();
   else if (rota === 'sobre') viewSobre();
+  else if (rota === 'modelos') viewModelos(main, porId);
   else viewHome();
 }
 window.addEventListener('hashchange', route);

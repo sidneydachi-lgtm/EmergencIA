@@ -5,6 +5,9 @@ import { num, fmt, porKg, mlhPorMcgKgMin, mlhPorMcgMin, mlhPorUKgH } from '../pa
 import { FLUXOS } from './fluxos.js';
 import { CONDUTAS_A } from './condutas-a.js';
 import { CONDUTAS_B } from './condutas-b.js';
+import { CONDUTAS_C } from './condutas-c.js';
+import { PRESC_1 } from './prescricoes-1.js';
+import { PRESC_2 } from './prescricoes-2.js';
 
 const FALTA = '<span class="falta">informe o peso</span>';
 
@@ -212,7 +215,7 @@ const EM_BREVE = [
   s('asma', 'Crise de asma', 'resp', [], ['broncoespasmo', 'asma grave', 'chiado', 'bombinha']),
   s('dpoc', 'DPOC exacerbada', 'resp', ['DPOC', 'EDPOC'], ['exacerbacao de dpoc', 'enfisema', 'bronquite cronica']),
   s('pac', 'Pneumonia adquirida na comunidade', 'resp', ['PAC'], ['pneumonia', 'CURB-65']),
-  s('tep', 'Tromboembolismo pulmonar', 'resp', ['TEP', 'TVP'], ['embolia pulmonar', 'trombose venosa profunda', 'trombolise']),
+  s('tep', 'Tromboembolismo pulmonar', 'resp', ['TEP'], ['embolia pulmonar', 'trombolise']),
   s('pnx', 'Pneumotórax', 'resp', ['PNX'], ['pneumotorax hipertensivo', 'drenagem toracica']),
   // Neuro
   s('avci', 'AVC isquêmico', 'neuro', ['AVC', 'AVCi', 'AVE'], ['derrame', 'acidente vascular cerebral', 'trombolise', 'alteplase', 'tenecteplase', 'NIHSS']),
@@ -270,5 +273,9 @@ EM_BREVE.forEach(d => { if (LINK_CALC[d.id]) d.calcLink = LINK_CALC[d.id]; });
   if (d) { Object.assign(d, f); delete d.status; }
 });
 
-export const DIAGNOSTICOS = [cad, eap, ...EM_BREVE];
+export const DIAGNOSTICOS = [cad, eap, ...EM_BREVE, ...CONDUTAS_C];
+
+// Fase 5: prescrição hospitalar completa (aba Prescrição)
+const PRESC = { ...PRESC_1, ...PRESC_2 };
+DIAGNOSTICOS.forEach(d => { if (PRESC[d.id]) d.presc = PRESC[d.id]; });
 export const porId = Object.fromEntries(DIAGNOSTICOS.map(d => [d.id, d]));
