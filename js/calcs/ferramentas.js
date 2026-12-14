@@ -20,7 +20,7 @@ const ANTI = {
   amiodarona: { nome: 'Amiodarona', dose: w => `<b>TV estável / FA:</b> 150 mg (3 mL) + SG 5% 100 mL EV em 10 min (FA: 5 mg/kg = ${w ? fmt(5 * w, 0) + ' mg' : '5 mg/kg'} em 1 h); depois 900 mg + SG 5% 500 mL: 1 mg/min por 6 h (33 mL/h) e 0,5 mg/min por 18 h (17 mL/h). <b>PCR:</b> 300 mg em bolus, depois 150 mg`, obs: ['Diluir sempre em SG 5% (veia calibrosa; flebite)', 'Hipotensão, bradicardia, QT longo', 'Hipo/hipertireoidismo e toxicidade pulmonar no uso crônico'] },
   metoprolol: { nome: 'Metoprolol', dose: () => '5 mg EV em 2–5 min; repetir a cada 5 min até 15 mg (controle de FC na FA/flutter/TSV)', obs: ['Evitar em IC descompensada, hipotensão, broncoespasmo, pré-excitação', 'Depois: 25–50 mg VO de 12/12 h'] },
   diltiazem: { nome: 'Diltiazem', dose: w => `0,25 mg/kg EV em 2 min (${w ? fmt(0.25 * w, 0) + ' mg' : '0,25 mg/kg'}); sem resposta em 15 min: 0,35 mg/kg (${w ? fmt(0.35 * w, 0) + ' mg' : '0,35 mg/kg'}). Manutenção 5–15 mg/h`, obs: ['Evitar em FEVE reduzida/IC descompensada e pré-excitação', 'Hipotensão'] },
-  deslanosideo: { nome: 'Deslanosídeo / digoxina', dose: () => 'Deslanosídeo 0,4 mg EV lento (pode repetir 0,2–0,4 mg, máx. 1,2 mg/24 h) <i>ou</i> digoxina 0,25–0,5 mg EV', obs: ['Controle de FC na FA com IC/hipotensão (início lento: horas)', 'Reduzir na insuficiência renal; risco de intoxicação com hipocalemia', 'Contraindicado em pré-excitação'] },
+  deslanosideo: { nome: 'Deslanosídeo / digoxina', dose: () => 'Deslanosídeo 0,2 mg/mL: 0,4 mg (2 mL) EV lento; repetir 0,2–0,4 mg até 0,8–1,6 mg nas 24 h (em 1–4 doses). Máx. 2 mg/dia. Manutenção 0,2–0,6 mg/dia. <i>Ou</i> digoxina 0,25–0,5 mg EV', obs: ['Controle de FC na FA com IC/hipotensão (início lento: horas)', 'Reduzir na insuficiência renal e no idoso (guiar por nível de digoxina); risco de intoxicação com hipocalemia/hipomagnesemia', 'Contraindicado em BAV de 2º/3º grau, bradicardia sinusal e pré-excitação', 'Não fazer cálcio EV em digitalizado'] },
   lidocaina: { nome: 'Lidocaína', dose: w => `1–1,5 mg/kg EV (${w ? fmt(w, 0) + '–' + fmt(1.5 * w, 0) + ' mg' : '1–1,5 mg/kg'}); repetir 0,5–0,75 mg/kg a cada 5–10 min (máx. 3 mg/kg). Manutenção 1–4 mg/min`, obs: ['Alternativa à amiodarona na TV/FV refratária', 'Neurotoxicidade (parestesias, convulsão) em dose alta'] },
   magnesio: { nome: 'Sulfato de magnésio', dose: () => 'Torsades de pointes: 2 g (MgSO₄ 50% 4 mL) EV em 1–2 min (com pulso: em 15 min); pode repetir. Manutenção 1–2 g/h se recorrente', obs: ['Corrigir K (meta > 4) e suspender drogas que prolongam o QT', 'Overdrive pacing ou isoproterenol se torsades recorrente bradicárdica'] },
   verapamil: { nome: 'Verapamil', dose: () => '2,5–5 mg EV em 2 min; repetir 5–10 mg em 15–30 min (máx. 20 mg)', obs: ['Mesmas contraindicações do diltiazem', 'Nunca em taquicardia de QRS largo de origem incerta'] },
@@ -35,7 +35,7 @@ const antiarritmicos = calcForm({
     const a = ANTI[v.droga];
     return presc([a.dose(v.peso > 0 ? v.peso : null)]) + lista('Cuidados', a.obs);
   },
-  fontes: ['Wigginton JG et al. 2025 AHA Guidelines Part 9: Adult ALS', 'Van Gelder IC et al. 2024 ESC Guidelines for AF', 'Brugada J et al. 2019 ESC Guidelines for SVT'],
+  fontes: ['Wigginton JG et al. 2025 AHA Guidelines Part 9: Adult ALS (algoritmo de taquiarritmia 2025)', 'Van Gelder IC et al. 2024 ESC Guidelines for AF', 'Brugada J et al. 2019 ESC Guidelines for SVT', 'Bula Cedilanide® (deslanosídeo), ANVISA'],
 });
 
 // Nomograma de Raschke

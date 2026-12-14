@@ -2,7 +2,7 @@
 
 > Arquivo de retomada. Numa conversa nova com o Claude, diga "continua o EmergêncIA" e peça para ler este arquivo primeiro. Atualizar ao fim de cada sessão de trabalho.
 
-**Última atualização:** 13/12/2026, versão `emergencia-v1.1.0`
+**Última atualização:** 13/12/2026, versão `emergencia-v1.1.1`
 
 ## O que é
 App pessoal de apoio ao plantão de emergência, inspirado no app do PS Zerado. Tem como base o material do Google Drive. Uso próprio, sem plano de comercializar.
@@ -33,6 +33,7 @@ App pessoal de apoio ao plantão de emergência, inspirado no app do PS Zerado. 
 - ✅ Fase 9: nova home (Adulto/Pediatria, central de urgências, Conteúdo/Meu plantão, especialidades), páginas `#/calcs`, `#/scores`, `#/procs`, `#/fluxos` com filtro por especialidade, barra inferior. Campo `esp` em calculadoras e scores.
 - ✅ v1.1 (14/12/2026): módulo Antibióticos (`js/data/antibioticos.js`, `js/atb.js`, rotas `#/atb` e `#/a/<id>`), 7 condutas novas (`condutas-d.js`, sistema `hemato`), 30 scores (`scores-3.js`, total 84), ferramentas (`ferramentas.js`: push-dose, antiarrítmicos, anticoagulantes).
 - Prints do CalcMed: o módulo de antibióticos deles é PRO (só a lista foi vista); o nosso foi montado com bulas e guias. Scores não feitos de propósito: APACHE II, SAPS 3, Caprini, DAPT, IMPROVE, NRS-2002, SAD PERSONS, CPIS, Murray.
+- ✅ v1.1.1 (14/12/2026): revisão droga a droga dos antibióticos (bulas FDA/ANVISA/EMA + tabelas institucionais) e dos antiarrítmicos; correções em imipenem, ampicilina, ampicilina-sulbactam, amoxicilina-clavulanato EV, fosfomicina e deslanosídeo.
 - Próximas ideias: usar no plantão e ajustar o que faltar.
 - Não trazer: escala/finanças, perfil, módulo de ECG, IA interna.
 

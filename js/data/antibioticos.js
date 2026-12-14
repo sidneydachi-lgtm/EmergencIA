@@ -18,7 +18,7 @@ export const ANTIBIOTICOS = [
   A('amox-clav', 'Amoxicilina + clavulanato', 'Penicilinas', {
     marcas: 'Clavulin®, Clavulin BD®, Novamox®', apres: 'Comp. 500/125 e 875/125 mg; EV 1 g/200 mg',
     usual: '875/125 mg VO de 12/12 h ou 500/125 mg de 8/8 h. EV: 1 g/200 mg de 8/8 h',
-    ajuste: [[30, 'Dose habitual'], [10, '500/125 mg VO de 12/12 h (não usar 875/125)'], [0, '500/125 mg VO de 24/24 h']],
+    ajuste: [[30, 'Dose habitual'], [10, 'VO 500/125 mg de 12/12 h (não usar 875/125) · EV 1 g/200 mg na 1ª dose, depois 500/100 mg de 12/12 h'], [0, 'VO 500/125 mg de 24/24 h · EV 1 g/200 mg na 1ª dose, depois 500/100 mg de 12/12–24/24 h']],
     hd: '500/125 mg de 24/24 h, após a HD',
     espectro: 'Amoxicilina + produtores de betalactamase (H. influenzae, Moraxella, S. aureus sensível à oxacilina) e anaeróbios',
     obs: ['Hepatotoxicidade colestática (idosos, uso prolongado)', 'Mordedura, sinusite, otite, PAC ambulatorial com comorbidade'],
@@ -26,7 +26,7 @@ export const ANTIBIOTICOS = [
   A('ampicilina', 'Ampicilina', 'Penicilinas', {
     marcas: 'Amplacilina®, Binotal®', apres: 'Frasco-ampola 500 mg e 1 g',
     usual: '1–2 g EV de 6/6 h. Meningite (Listeria) ou endocardite: 2 g EV de 4/4 h',
-    ajuste: [[50, 'Dose habitual'], [30, '2 g de 8/8 h (meningite/endocardite: 2 g de 6/6 h)'], [10, '2 g de 12/12 h (meningite/endocardite: 2 g de 8/8 h)'], [0, '1 g de 12/12 h (meningite: 2 g de 12/12 h)']],
+    ajuste: [[50, 'Dose habitual'], [30, '2 g de 6/6–8/8 h (meningite/endocardite: 2 g de 6/6 h)'], [15, '2 g de 8/8–12/12 h (meningite/endocardite: 2 g de 8/8 h)'], [0, '1–2 g de 12/12 h (meningite/endocardite: 2 g de 12/12 h)']],
     hd: '1–2 g de 12/12 h, com uma das doses após a HD',
     infusao: 'Reconstituir e diluir em SF 0,9% 100 mL; infundir em 15–30 min. Estável só ~8 h em SF (não diluir em SG)',
     espectro: 'Enterococo (E. faecalis), Listeria, estreptococos',
@@ -35,7 +35,7 @@ export const ANTIBIOTICOS = [
   A('ampi-sulbactam', 'Ampicilina + sulbactam', 'Penicilinas', {
     marcas: 'Unasyn®, Sulbacter®', apres: 'Frasco 1,5 g (1 g + 0,5 g) e 3 g (2 g + 1 g)',
     usual: '3 g EV de 6/6 h. Acinetobacter sensível: 9 g de sulbactam/dia (alta dose, com infectologia)',
-    ajuste: [[30, 'Dose habitual (6/6–8/8 h)'], [15, '3 g de 12/12 h'], [0, '3 g de 24/24 h']],
+    ajuste: [[30, '1,5–3 g de 6/6–8/8 h'], [15, '1,5–3 g de 12/12 h'], [5, '1,5–3 g de 24/24 h'], [0, 'Sem dados na bula (&lt; 5): discutir com farmácia/infectologia']],
     hd: '3 g de 24/24 h, após a HD',
     infusao: 'Diluir em SF 0,9% 100 mL; infundir em 30 min',
     espectro: 'Gram-positivos e negativos comunitários, anaeróbios (infecção abdominal, pele, mordedura, aspiração); sulbactam ativo contra Acinetobacter',
@@ -173,8 +173,8 @@ export const ANTIBIOTICOS = [
   A('imipenem', 'Imipenem + cilastatina', 'Carbapenêmicos', {
     marcas: 'Tienam®', apres: 'Frasco 500 mg',
     usual: '500 mg EV de 6/6 h (ou 1 g de 8/8 h)',
-    ajuste: [[90, '500 mg de 6/6 h'], [60, '400 mg de 6/6 h'], [30, '300 mg de 6/6 h'], [15, '200 mg de 6/6 h'], [0, 'Não usar, salvo em HD']],
-    hd: '200 mg de 6/6 h (dose como ClCr 15–29), com dose após a HD',
+    ajuste: [[90, '500 mg de 6/6 h'], [60, '400 mg de 6/6 h (ou 500 mg de 6/6–8/8 h)'], [30, '300 mg de 6/6 h (ou 500 mg de 8/8 h)'], [15, '200 mg de 6/6 h (ou 500 mg de 12/12 h)'], [0, 'Não usar, salvo em HD nas próximas 48 h']],
+    hd: '250–500 mg de 12/12 h, com dose após a HD',
     infusao: 'Infundir em 30–60 min (náusea se rápido)',
     espectro: 'Semelhante ao meropenem; um pouco melhor para E. faecalis',
     obs: ['<b>Maior risco de convulsão</b> (insuficiência renal, lesão de SNC): preferir meropenem'],
@@ -332,7 +332,7 @@ export const ANTIBIOTICOS = [
   A('fosfomicina', 'Fosfomicina trometamol', 'Outros', {
     marcas: 'Monuril®', apres: 'Envelope 3 g',
     usual: '3 g VO em dose única, diluída em água, à noite após esvaziar a bexiga (cistite)',
-    ajuste: [[10, 'Dose habitual'], [0, 'Evitar']], hd: 'Evitar',
+    ajuste: [[50, 'Dose habitual'], [10, 'Cistite: dose única sem ajuste · ITU complicada (3 g de 48/48 h): 3 g de 72/72 h'], [0, 'Evitar']], hd: 'Evitar',
     espectro: 'E. coli (incluindo ESBL), E. faecalis urinários',
     obs: ['Opção para cistite por ESBL e gestante'],
   }),
@@ -455,6 +455,8 @@ export const FONTES_ATB = [
   'Bulas ANVISA/FDA (Merrem, Maxipime, Zosyn, Primaxin, Invanz, Levaquin, Tamiflu e demais)',
   'Rybak MJ et al. Therapeutic monitoring of vancomycin: revised consensus guideline (ASHP/IDSA/PIDS/SIDP). Am J Health Syst Pharm 2020',
   'Tsuji BT et al. International Consensus Guidelines for the Optimal Use of the Polymyxins. Pharmacotherapy 2019',
-  'Antimicrobial Renal Dosing Guidelines: Albert Einstein/Montefiore 2022; UCSF; Sinai Health; Wake Forest',
+  'Antimicrobial Renal Dosing Guidelines: Albert Einstein/Montefiore 2022; UNMC/Nebraska Medicine; UCSF; Sinai Health; Wake Forest; UHN Toronto',
+  'Bulas FDA: Unasyn (Pfizer), Claforan, Primaxin/imipenem-cilastatina 2017+, Zinacef; bula Targocid (EMA) e Cedilanide (ANVISA)',
+  'Revisão completa droga a droga em 14/12/2026',
   'IDSA/ATS 2019 (PAC), IDSA 2016 (PAH/PAV), IDSA 2016 (candidíase), IDSA 2010/2025 (ITU), IDSA/SIS 2010 (intra-abdominal)',
 ];

@@ -1,5 +1,5 @@
 // EmergêncIA — service worker (offline)
-const VERSAO = 'emergencia-v1.1.0';
+const VERSAO = 'emergencia-v1.1.1';
 const ARQUIVOS = [
   './', './index.html', './css/styles.css', './manifest.webmanifest',
   './js/app.js', './js/search.js', './js/patient.js',
