@@ -9,6 +9,8 @@ import { viewClaude } from './claude.js';
 import { renderPresc, viewModelos } from './presc.js';
 import { MODOS, viewModo, modoAberto } from './modos.js';
 import { PROCS, procPorId, viewProc } from './procs.js';
+import { ANTIBIOTICOS, atbPorId } from './data/antibioticos.js';
+import { viewAtbLista, viewAtb } from './atb.js';
 import { paciente, num, fmt, clcr, pesoIdeal, imc, resumo, temPeso } from './patient.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -23,8 +25,8 @@ const store = {
 let favoritos = store.get('favoritos', []);
 let recentes = store.get('recentes', []);
 let meusSinonimos = store.get('sinonimos', {});
-const TODOS = [...DIAGNOSTICOS, ...CALCS, ...SCORES, ...PROCS];
-const porQualquer = id => porId[id] || calcPorId[id] || procPorId[id];
+const TODOS = [...DIAGNOSTICOS, ...CALCS, ...SCORES, ...PROCS, ...ANTIBIOTICOS.map(a => ({ ...a, siglas: [], sinonimos: [a.marcas.replace(/®/g, ''), a.classe, 'antibiotico'] }))];
+const porQualquer = id => porId[id] || calcPorId[id] || procPorId[id] || atbPorId[id];
 const reindex = () => buildIndex(TODOS, meusSinonimos);
 let index = reindex();
 
@@ -44,13 +46,13 @@ paciente.onChange(renderPacientePill);
 // ---------- Busca ----------
 function itemLista(d, extra = '') {
   const breve = d.status === 'em-breve';
-  const isCalc = d.tipo === 'calc', isProc = d.tipo === 'proced';
-  const href = isCalc ? `#/c/${d.id}` : isProc ? `#/p/${d.id}` : `#/d/${d.id}`;
+  const isCalc = d.tipo === 'calc', isProc = d.tipo === 'proced', isAtb = d.tipo === 'atb';
+  const href = isCalc ? `#/c/${d.id}` : isProc ? `#/p/${d.id}` : isAtb ? `#/a/${d.id}` : `#/d/${d.id}`;
   const fav = favoritos.includes(d.id);
   return `<a class="item ${breve ? 'breve' : ''} ${isCalc ? 'item-calc' : ''}" href="${href}">
     <span class="item-nome">${esc(d.nome)}${extra}</span>
     <span class="item-meta">${(d.siglas || []).slice(0, 4).map(s => `<span class="sigla">${esc(s)}</span>`).join('')}
-    ${isCalc ? `<span class="tag-calc">${d.grupo === 'score' ? 'score' : 'calculadora'}</span>` : ''}${isProc ? '<span class="tag-calc">procedimento</span>' : ''}${d.fluxo ? '<span class="tag-fluxo">fluxograma</span>' : ''}${d.presc ? '<span class="tag-presc">prescrição</span>' : ''}
+    ${isCalc ? `<span class="tag-calc">${d.grupo === 'score' ? 'score' : 'calculadora'}</span>` : ''}${isProc ? '<span class="tag-calc">procedimento</span>' : ''}${isAtb ? '<span class="tag-calc">antibiótico</span>' : ''}${d.fluxo ? '<span class="tag-fluxo">fluxograma</span>' : ''}${d.presc ? '<span class="tag-presc">prescrição</span>' : ''}
     ${breve ? (d.calcLink ? '<span class="tag-calc">calculadora pronta</span>' : '<span class="tag-breve">em breve</span>') : ''}</span>
     <span class="item-fav ${fav ? 'on' : ''}" data-favi="${d.id}" role="button" aria-label="Favoritar">${fav ? '★' : '☆'}</span>
   </a>`;
@@ -167,7 +169,7 @@ function viewHome() {
     ${cardPaciente()}
     <a class="btn-claude" href="#/claude">💬 Perguntar ao Claude <span class="sub">caso, dose, exame, conduta</span></a>
     <div class="abas home-abas"><button class="aba ${aba === 'conteudo' ? 'on' : ''}" data-ha="conteudo">📚 Conteúdo</button><button class="aba ${aba === 'plantao' ? 'on' : ''}" data-ha="plantao">🩺 Meu plantão</button></div>
-    <div id="home-corpo">${aba === 'conteudo' ? `<div class="atalhos"><a href="#/calcs">🧮 Calculadoras ${CALCS.length}</a><a href="#/scores">📊 Scores ${SCORES.length}</a><a href="#/procs">🛠️ Procedimentos ${PROCS.length}</a><a href="#/fluxos">🔀 Fluxogramas ${DIAGNOSTICOS.filter(d => d.fluxo).length}</a></div>
+    <div id="home-corpo">${aba === 'conteudo' ? `<div class="atalhos"><a href="#/calcs">🧮 Calculadoras ${CALCS.length}</a><a href="#/scores">📊 Scores ${SCORES.length}</a><a href="#/procs">🛠️ Procedimentos ${PROCS.length}</a><a href="#/fluxos">🔀 Fluxogramas ${DIAGNOSTICOS.filter(d => d.fluxo).length}</a><a href="#/atb">💊 Antibióticos ${ANTIBIOTICOS.length}</a><a href="#/atb?aba=foco">🎯 ATB por foco</a></div>
       <div class="esp-ctrl"><span class="sub">Por especialidade</span><button class="btn-mini sec" id="vista">${vista === 'grade' ? '☰ Lista' : '▦ Grade'}</button></div>${conteudo()}` : plantao()}</div>
     <p class="rodape">${prontos} condutas · ${DIAGNOSTICOS.filter(d => d.presc).length} prescrições · ${DIAGNOSTICOS.filter(d => d.fluxo).length} fluxogramas · ${CALCS.length} calculadoras · ${SCORES.length} scores · ${PROCS.length} procedimentos · <a href="#/sobre">Sobre e avisos</a></p>`;
   ligarPub();
@@ -212,6 +214,7 @@ function viewSistema(id) {
   const bloco = (t, l) => l.length ? `<h2>${t}</h2><div class="lista">${l.map(d => itemLista(d)).join('')}</div>` : '';
   main.innerHTML = `<a class="voltar" href="#/">‹ Início</a>
     <h1>${s.icone} ${esc(s.nome)}</h1>
+    ${id === 'infecto' ? `<div class="atalhos"><a href="#/atb">💊 Antibióticos por droga</a><a href="#/atb?aba=foco">🎯 Antibióticos por foco</a></div>` : ''}
     ${bloco('Condutas', g.diag)}${bloco('Scores', g.scores)}${bloco('Calculadoras', g.calcs)}${bloco('Procedimentos', g.procs)}`;
 }
 
@@ -472,6 +475,11 @@ function route() {
   else if (rota === 'calcs') viewLista('🧮 Calculadoras', CALCS);
   else if (rota === 'procs') viewLista('🛠️ Procedimentos', PROCS, { grupos: false });
   else if (rota === 'fluxos') viewLista('🔀 Fluxogramas', DIAGNOSTICOS.filter(d => d.fluxo).map(d => ({ ...d, esp: d.sistema })));
+  else if (rota === 'atb') viewAtbLista(main, { aba: params.get('aba') || 'drogas' });
+  else if (rota === 'a') {
+    recentes = [arg, ...recentes.filter(x => x !== arg)].slice(0, 12); store.set('recentes', recentes);
+    const off = viewAtb(main, arg, { toast }); if (typeof off === 'function') limpezaTela = off;
+  }
   else if (rota === 'm') { const off = viewModo(main, arg, { toast }); if (typeof off === 'function') limpezaTela = off; }
   else if (rota === 'p') {
     recentes = [arg, ...recentes.filter(x => x !== arg)].slice(0, 12); store.set('recentes', recentes);

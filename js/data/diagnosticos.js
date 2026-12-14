@@ -6,6 +6,7 @@ import { FLUXOS } from './fluxos.js';
 import { CONDUTAS_A } from './condutas-a.js';
 import { CONDUTAS_B } from './condutas-b.js';
 import { CONDUTAS_C } from './condutas-c.js';
+import { CONDUTAS_D } from './condutas-d.js';
 import { PRESC_1 } from './prescricoes-1.js';
 import { PRESC_2 } from './prescricoes-2.js';
 
@@ -273,7 +274,7 @@ EM_BREVE.forEach(d => { if (LINK_CALC[d.id]) d.calcLink = LINK_CALC[d.id]; });
   if (d) { Object.assign(d, f); delete d.status; }
 });
 
-export const DIAGNOSTICOS = [cad, eap, ...EM_BREVE, ...CONDUTAS_C];
+export const DIAGNOSTICOS = [cad, eap, ...EM_BREVE, ...CONDUTAS_C, ...CONDUTAS_D];
 
 // Fase 5: prescrição hospitalar completa (aba Prescrição)
 const PRESC = { ...PRESC_1, ...PRESC_2 };

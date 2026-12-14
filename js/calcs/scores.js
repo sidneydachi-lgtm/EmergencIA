@@ -4,6 +4,7 @@
 // interp(total, v) -> { t: texto, cls: ''|'atenc'|'grave' }
 import { esc, fmt, num } from './ui.js';
 import { SCORES_2, DIAG_2, ESP_ANTIGOS } from './scores-2.js';
+import { SCORES_3, DIAG_3 } from './scores-3.js';
 
 const S = (id, nome, extra) => ({ id: 'score-' + id, tipo: 'calc', grupo: 'score', nome, ...extra });
 const sim = (id, r, pts = 1, ajuda) => ({ id, r, tipo: 'sim', pts, ajuda });
@@ -284,8 +285,8 @@ function renderScore(sc, el) {
 }
 
 SCORES.forEach(sc => { sc.esp = sc.esp || ESP_ANTIGOS[sc.id] || 'geral'; });
-SCORES.push(...SCORES_2);
-Object.entries(DIAG_2).forEach(([d, l]) => { SCORES_DO_DIAG[d] = [...new Set([...(SCORES_DO_DIAG[d] || []), ...l])]; });
+SCORES.push(...SCORES_2, ...SCORES_3);
+[DIAG_2, DIAG_3].forEach(D => Object.entries(D).forEach(([d, l]) => { SCORES_DO_DIAG[d] = [...new Set([...(SCORES_DO_DIAG[d] || []), ...l])]; }));
 
 SCORES.forEach(sc => {
   sc.descricao = sc.descricao || 'Score clínico';

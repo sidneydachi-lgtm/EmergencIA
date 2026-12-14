@@ -2,7 +2,7 @@
 
 > Arquivo de retomada. Numa conversa nova com o Claude, diga "continua o EmergêncIA" e peça para ler este arquivo primeiro. Atualizar ao fim de cada sessão de trabalho.
 
-**Última atualização:** 13/12/2026, versão `emergencia-v1.0.0`
+**Última atualização:** 13/12/2026, versão `emergencia-v1.1.0`
 
 ## O que é
 App pessoal de apoio ao plantão de emergência, inspirado no app do PS Zerado. Tem como base o material do Google Drive. Uso próprio, sem plano de comercializar.
@@ -31,6 +31,8 @@ App pessoal de apoio ao plantão de emergência, inspirado no app do PS Zerado. 
 - ✅ Fase 7: modos guiados CAD e sepse (`emergencia.modo.<id>`) e Modo PCR (`js/modos.js`, rota `#/m/<id>`).
 - ✅ Fase 8: 35 scores novos (`js/calcs/scores-2.js`, total 54) e 6 checklists de procedimento (`js/procs.js`, rota `#/p/<id>`).
 - ✅ Fase 9: nova home (Adulto/Pediatria, central de urgências, Conteúdo/Meu plantão, especialidades), páginas `#/calcs`, `#/scores`, `#/procs`, `#/fluxos` com filtro por especialidade, barra inferior. Campo `esp` em calculadoras e scores.
+- ✅ v1.1 (14/12/2026): módulo Antibióticos (`js/data/antibioticos.js`, `js/atb.js`, rotas `#/atb` e `#/a/<id>`), 7 condutas novas (`condutas-d.js`, sistema `hemato`), 30 scores (`scores-3.js`, total 84), ferramentas (`ferramentas.js`: push-dose, antiarrítmicos, anticoagulantes).
+- Prints do CalcMed: o módulo de antibióticos deles é PRO (só a lista foi vista); o nosso foi montado com bulas e guias. Scores não feitos de propósito: APACHE II, SAPS 3, Caprini, DAPT, IMPROVE, NRS-2002, SAD PERSONS, CPIS, Murray.
 - Próximas ideias: usar no plantão e ajustar o que faltar.
 - Não trazer: escala/finanças, perfil, módulo de ECG, IA interna.
 

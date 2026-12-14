@@ -8,6 +8,7 @@ export const SISTEMAS = [
   { id: 'infecto', nome: 'Infecto e sepse', icone: '🦠' },
   { id: 'tox', nome: 'Intoxicações e alergia', icone: '☠️' },
   { id: 'psiq', nome: 'Psiquiatria', icone: '🧩' },
+  { id: 'hemato', nome: 'Hematologia', icone: '🧬' },
   { id: 'proc', nome: 'Procedimentos e via aérea', icone: '🛠️' },
   { id: 'geral', nome: 'Conversores e geral', icone: '🧮' },
 ];

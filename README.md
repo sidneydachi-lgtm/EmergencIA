@@ -58,6 +58,12 @@ App pessoal de apoio ao plantão de emergência: condutas, prescrições com dos
 ## Fase 9: nova tela inicial
 - Adulto/Pediatria, central de urgências, abas Conteúdo e Meu plantão, especialidades recolhíveis (condutas, scores, calculadoras e procedimentos), lista ou grade, estrela de favorito em qualquer card, barra inferior
 
+## Antibióticos (v1.1)
+- 48 drogas (penicilinas, cefalosporinas, carbapenêmicos, anti-MRSA, aminoglicosídeos, quinolonas, macrolídeos, antifúngicos, antivirais e outros), com nome comercial, apresentação, dose habitual, **dose ajustada automaticamente pelo ClCr da ficha**, hemodiálise, diluição/infusão, espectro e cuidados; doses por kg calculadas pelo peso
+- Antibioticoterapia empírica **por foco** (14 síndromes)
+- Novos temas: cólica renal, crise álgica falciforme, chikungunya, dengue grupo C/D (MS 2024), diverticulite, dor torácica em investigação, hiperglicemia intra-hospitalar (basal-bolus)
+- 30 scores novos (84 no total) e ferramentas: push-dose de adrenalina, antiarrítmicos, anticoagulantes parenterais (heparina com nomograma de Raschke, enoxaparina, fondaparinux, reversão)
+
 ## Scores clínicos
 - 19 scores originais: HEART, Wells TEP, PERC, Wells TVP, CHA₂DS₂-VA, HAS-BLED, NIHSS, qSOFA, NEWS2, Glasgow-Blatchford, BISAP, MASCC, CURB-65, Alvarado, ABCD², Child-Pugh, MELD-Na, CIWA-Ar, regra canadense de TC no TCE
 - Atalhos nas condutas relacionadas e na busca
